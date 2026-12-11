@@ -1,0 +1,1762 @@
+{
+  "categories": [
+    {
+      "slug": "raki",
+      "name": "Раки",
+      "parent": null,
+      "sort": 10,
+      "description": "Живые и готовые раки"
+    },
+    {
+      "slug": "zhivye-raki",
+      "name": "Живые раки",
+      "parent": "raki",
+      "sort": 1,
+      "description": "Свежие раки с доставкой"
+    },
+    {
+      "slug": "gotovye-raki",
+      "name": "Готовые раки",
+      "parent": "raki",
+      "sort": 2,
+      "description": "Приготовим по вашему выбору"
+    },
+    {
+      "slug": "moreprodukty",
+      "name": "Морепродукты",
+      "parent": null,
+      "sort": 20,
+      "description": "Креветки, крабы, мидии"
+    },
+    {
+      "slug": "krevetki",
+      "name": "Креветки",
+      "parent": "moreprodukty",
+      "sort": 1,
+      "description": "Магаданские креветки"
+    },
+    {
+      "slug": "zharenye-krevetki",
+      "name": "Жареные креветки",
+      "parent": "moreprodukty",
+      "sort": 2,
+      "description": "Тигровые креветки"
+    },
+    {
+      "slug": "krab",
+      "name": "Фаланги краба",
+      "parent": "moreprodukty",
+      "sort": 3,
+      "description": "Камчатский краб"
+    },
+    {
+      "slug": "midii",
+      "name": "Мидии",
+      "parent": "moreprodukty",
+      "sort": 4,
+      "description": "Мидии в соусах"
+    },
+    {
+      "slug": "plato",
+      "name": "Плато на льду",
+      "parent": "moreprodukty",
+      "sort": 5,
+      "description": "Ассорти морепродуктов"
+    },
+    {
+      "slug": "kuhnya",
+      "name": "Кухня",
+      "parent": null,
+      "sort": 30,
+      "description": "Завтраки, закуски, горячее"
+    },
+    {
+      "slug": "zavtraki",
+      "name": "Завтраки",
+      "parent": "kuhnya",
+      "sort": 1,
+      "description": "С 10:00 до 13:00"
+    },
+    {
+      "slug": "zakuski",
+      "name": "Закуски",
+      "parent": "kuhnya",
+      "sort": 2,
+      "description": "К пиву и вину"
+    },
+    {
+      "slug": "salaty",
+      "name": "Салаты",
+      "parent": "kuhnya",
+      "sort": 3,
+      "description": "Свежие и сытные"
+    },
+    {
+      "slug": "strit-fud",
+      "name": "Стрит-фуд",
+      "parent": "kuhnya",
+      "sort": 4,
+      "description": "Быстро и вкусно"
+    },
+    {
+      "slug": "goryachie",
+      "name": "Горячие блюда",
+      "parent": "kuhnya",
+      "sort": 5,
+      "description": "Паста и рыба"
+    },
+    {
+      "slug": "bar",
+      "name": "Бар",
+      "parent": null,
+      "sort": 40,
+      "description": "Пиво, сидр и квас"
+    },
+    {
+      "slug": "pivo-razlivnoe",
+      "name": "Пиво разливное",
+      "parent": "bar",
+      "sort": 1,
+      "description": "Свежее разливное пиво"
+    },
+    {
+      "slug": "pivo-butylochnoe",
+      "name": "Пиво бутылочное",
+      "parent": "bar",
+      "sort": 2,
+      "description": "Бутылочное пиво"
+    },
+    {
+      "slug": "pivo-bezalkogolnoe",
+      "name": "Пиво безалкогольное",
+      "parent": "bar",
+      "sort": 3,
+      "description": "Без алкоголя"
+    },
+    {
+      "slug": "sidr",
+      "name": "Сидр",
+      "parent": "bar",
+      "sort": 4,
+      "description": "Фруктовый сидр"
+    },
+    {
+      "slug": "kvas",
+      "name": "Квас",
+      "parent": "bar",
+      "sort": 5,
+      "description": "Хлебный квас"
+    }
+  ],
+  "products": [
+    {
+      "category": "zhivye-raki",
+      "name": "Живые раки",
+      "description": "Свежие раки от проверенных хозяйств. Цена за 1 кг, размер указан в названии варианта.",
+      "badge": "Свежий улов",
+      "featured": true,
+      "image_url": "/img/feature-crayfish.jpg",
+      "sort_order": 1,
+      "variants": [
+        {
+          "name": "XXXL (120+)",
+          "weight": "1 кг",
+          "price": 4500
+        },
+        {
+          "name": "XXL (100–120)",
+          "weight": "1 кг",
+          "price": 4000
+        },
+        {
+          "name": "XL (80–100)",
+          "weight": "1 кг",
+          "price": 3500
+        },
+        {
+          "name": "L (60–80)",
+          "weight": "1 кг",
+          "price": 3000
+        },
+        {
+          "name": "M (40–60)",
+          "weight": "1 кг",
+          "price": 2500
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "gotovye-raki",
+      "name": "Раки готовые",
+      "description": "Выберите размер, вес и способ приготовления. Подаём с лимоном и соусом.",
+      "badge": "Хит",
+      "featured": true,
+      "image_url": "/img/about-crayfish.jpg",
+      "sort_order": 2,
+      "variants": [
+        {
+          "name": "XXXL (120+) — 0,5 кг",
+          "weight": "0,5 кг",
+          "price": 3200
+        },
+        {
+          "name": "XXXL (120+) — 1 кг",
+          "weight": "1 кг",
+          "price": 6000
+        },
+        {
+          "name": "XXL (100–120) — 0,5 кг",
+          "weight": "0,5 кг",
+          "price": 2850
+        },
+        {
+          "name": "XXL (100–120) — 1 кг",
+          "weight": "1 кг",
+          "price": 5300
+        },
+        {
+          "name": "XL (80–100) — 0,5 кг",
+          "weight": "0,5 кг",
+          "price": 2500
+        },
+        {
+          "name": "XL (80–100) — 1 кг",
+          "weight": "1 кг",
+          "price": 4600
+        },
+        {
+          "name": "L (60–80) — 0,5 кг",
+          "weight": "0,5 кг",
+          "price": 2150
+        },
+        {
+          "name": "L (60–80) — 1 кг",
+          "weight": "1 кг",
+          "price": 3900
+        },
+        {
+          "name": "M (40–60) — 0,5 кг",
+          "weight": "0,5 кг",
+          "price": 1800
+        },
+        {
+          "name": "M (40–60) — 1 кг",
+          "weight": "1 кг",
+          "price": 3200
+        }
+      ],
+      "preparations": [
+        "Классические",
+        "В чесночном соусе",
+        "В азиатском стиле",
+        "В сливочно-томатном соусе",
+        "С чили-перцем",
+        "В сметане с чесноком и зеленью",
+        "В пиве",
+        "В пиве с аджикой",
+        "В пиве с лаймом",
+        "Пикантные"
+      ]
+    },
+    {
+      "category": "zakuski",
+      "name": "Гренки чесночные",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "180 г",
+          "weight": "180 г",
+          "price": 550,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zakuski",
+      "name": "Креветки в панировке",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "160 г",
+          "weight": "160 г",
+          "price": 850,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zakuski",
+      "name": "Риет с лососем и рикоттой",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "180 г",
+          "weight": "180 г",
+          "price": 950,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zakuski",
+      "name": "Тар-тар из лосося",
+      "description": "Нежный лосось, цитрусы и хрустящие тосты. Свежая подача.",
+      "badge": "",
+      "featured": true,
+      "image_url": "/img/feature-crayfish.jpg",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "190 г",
+          "weight": "190 г",
+          "price": 1250,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zakuski",
+      "name": "Тар-тар из тунца",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "190 г",
+          "weight": "190 г",
+          "price": 1250,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zavtraki",
+      "name": "Французский омлет с камчатским крабом",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "250 г",
+          "weight": "250 г",
+          "price": 1250,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zavtraki",
+      "name": "Зелёная шакшука с креветками и страчателлой",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "340 г",
+          "weight": "340 г",
+          "price": 1100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zavtraki",
+      "name": "Крок месье с лососем",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "200 г",
+          "weight": "200 г",
+          "price": 1290,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "salaty",
+      "name": "Салат панцанелла с креветкой",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "270 г",
+          "weight": "270 г",
+          "price": 1150,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "salaty",
+      "name": "Салат с дикой рукколой и креветкой",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "185 г",
+          "weight": "185 г",
+          "price": 950,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "salaty",
+      "name": "Салат с магаданской креветкой",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "245 г",
+          "weight": "245 г",
+          "price": 1550,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "salaty",
+      "name": "Салат с раковыми шейками",
+      "description": "Свежие раковые шейки, зелень и лёгкая заправка.",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "225 г",
+          "weight": "225 г",
+          "price": 1650,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "strit-fud",
+      "name": "Бургер с креветками",
+      "description": "Бриошь, сочные креветки, овощи и фирменный соус.",
+      "badge": "",
+      "featured": true,
+      "image_url": "/img/feature-crayfish.jpg",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "290 г",
+          "weight": "290 г",
+          "price": 1200,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "strit-fud",
+      "name": "Ролл с креветками",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "240 г",
+          "weight": "240 г",
+          "price": 850,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "strit-fud",
+      "name": "Шаурма с крабом",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "340 г",
+          "weight": "340 г",
+          "price": 1450,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "strit-fud",
+      "name": "Сэндвич с лососем",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "260/40 г",
+          "weight": "260/40 г",
+          "price": 950,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "strit-fud",
+      "name": "Сэндвич с тунцом",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "260/40 г",
+          "weight": "260/40 г",
+          "price": 950,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "strit-fud",
+      "name": "Батат",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "200 г",
+          "weight": "200 г",
+          "price": 550,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "strit-fud",
+      "name": "Картофель фри",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "100 г",
+          "weight": "100 г",
+          "price": 290,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "goryachie",
+      "name": "Лингвини с креветками",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "360 г",
+          "weight": "360 г",
+          "price": 1150,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "goryachie",
+      "name": "Мини-кальмары с запечённым картофелем",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "280 г",
+          "weight": "280 г",
+          "price": 1100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "goryachie",
+      "name": "Тальятелле с крабом",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "340 г",
+          "weight": "340 г",
+          "price": 1550,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "goryachie",
+      "name": "Запечённый лосось, брокколи, шпинат",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "285 г",
+          "weight": "285 г",
+          "price": 1350,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "krevetki",
+      "name": "Креветки магаданские в сливочно-томатном соусе",
+      "description": "Магаданские креветки в сливочно-томатном соусе. Вес указан в сыром виде.",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "400 г",
+          "weight": "400 г",
+          "price": 2250,
+          "sale_mode": ""
+        },
+        {
+          "name": "800 г",
+          "weight": "800 г",
+          "price": 4100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "krevetki",
+      "name": "Креветки магаданские классические",
+      "description": "Магаданские креветки, отварные. Вес указан в сыром виде.",
+      "badge": "",
+      "featured": true,
+      "image_url": "/img/feature-crayfish.jpg",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "400 г",
+          "weight": "400 г",
+          "price": 2250,
+          "sale_mode": ""
+        },
+        {
+          "name": "800 г",
+          "weight": "800 г",
+          "price": 4100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zharenye-krevetki",
+      "name": "Креветки тигровые в сладком чили",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "150 г",
+          "weight": "150 г",
+          "price": 950,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zharenye-krevetki",
+      "name": "Креветки тигровые в устричном соусе",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "150 г",
+          "weight": "150 г",
+          "price": 950,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zharenye-krevetki",
+      "name": "Креветки тигровые в чесночной пасте",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "150 г",
+          "weight": "150 г",
+          "price": 950,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "krab",
+      "name": "Фаланги краба",
+      "description": "Фаланги камчатского краба. Подаём с лимоном.",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "400 г",
+          "weight": "400 г",
+          "price": 4800,
+          "sale_mode": ""
+        },
+        {
+          "name": "800 г",
+          "weight": "800 г",
+          "price": 8800,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "midii",
+      "name": "Мидии дор блю",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "500 г",
+          "weight": "500 г",
+          "price": 1800,
+          "sale_mode": ""
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 3100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "midii",
+      "name": "Мидии в белом вине",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "500 г",
+          "weight": "500 г",
+          "price": 1800,
+          "sale_mode": ""
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 3100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "midii",
+      "name": "Мидии том ям",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "500 г",
+          "weight": "500 г",
+          "price": 1800,
+          "sale_mode": ""
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 3100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "midii",
+      "name": "Мидии в сливочно-чесночном соусе",
+      "description": "Мидии в сливочном соусе с чесноком. Подаём с хлебом.",
+      "badge": "",
+      "featured": true,
+      "image_url": "/img/feature-crayfish.jpg",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "500 г",
+          "weight": "500 г",
+          "price": 1800,
+          "sale_mode": ""
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 3100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "midii",
+      "name": "Мидии в томатном соусе с зеленью",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "500 г",
+          "weight": "500 г",
+          "price": 1800,
+          "sale_mode": ""
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 3100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "plato",
+      "name": "Плато на льду — тигровая отварная и копчёная, магаданская отварная и копчёная креветка",
+      "description": "",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "400 г",
+          "weight": "400 г",
+          "price": 2750,
+          "sale_mode": ""
+        },
+        {
+          "name": "800 г",
+          "weight": "800 г",
+          "price": 5100,
+          "sale_mode": ""
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Айингер Лагер Хелль",
+      "description": "Разливное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 650,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 850,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 1450,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Вогельсбергер Шопхен Хеллес",
+      "description": "Разливное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 450,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 650,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 1050,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Пауланер — Оридж. Мюнх. Хелль",
+      "description": "Разливное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 550,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 750,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 1350,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Радебергер Пилснер",
+      "description": "Разливное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 550,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 750,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 1250,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Хофбр. Траунштайн Хеллес",
+      "description": "Разливное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 550,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 750,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 1300,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Якобинус Клостербир Хефевайцен",
+      "description": "Разливное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 450,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 650,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 1050,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Будвайзер Будвар",
+      "description": "Разливное · Чехия",
+      "badge": "Чехия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 550,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 750,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 1300,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Рогозец Двенадцать",
+      "description": "Разливное · Чехия",
+      "badge": "Чехия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 450,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 650,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 1050,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Гиннес",
+      "description": "Разливное · Ирландия",
+      "badge": "Ирландия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 650,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 850,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 1650,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-razlivnoe",
+      "name": "Жигули барное EXPORT",
+      "description": "Разливное · Россия",
+      "badge": "Россия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 280,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 380,
+          "sale_mode": "dine_in"
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 650,
+          "sale_mode": "takeaway"
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Айингер Брой-Вайс",
+      "description": "Бутылочное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 480
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Вайенштефанер Хефе-Вайсбир",
+      "description": "Бутылочное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 510
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Майзель Вайс Оригинал",
+      "description": "Бутылочное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 510
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Хакер-Пшорр Мюнхнер Хелль",
+      "description": "Бутылочное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 570
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Хофброй Мюнхен Вайс",
+      "description": "Бутылочное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 450
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Пауланер Хефе-Вайсбир",
+      "description": "Бутылочное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 490
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Францисканер Хефе-Вайсбир",
+      "description": "Бутылочное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 450
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Шнайдер Вайс Тап 6",
+      "description": "Бутылочное · Германия",
+      "badge": "Германия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 540
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Пилснер Урквелл",
+      "description": "Бутылочное · Чехия",
+      "badge": "Чехия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 510
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Будвайзер Будвар",
+      "description": "Бутылочное · Чехия",
+      "badge": "Чехия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 510
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Козел Премиум",
+      "description": "Бутылочное · Чехия",
+      "badge": "Чехия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 450
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Старопрамен Премиум",
+      "description": "Бутылочное · Чехия",
+      "badge": "Чехия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 480
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Радегаст Ратар",
+      "description": "Бутылочное · Чехия",
+      "badge": "Чехия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 480
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Крушовице Светле",
+      "description": "Бутылочное · Чехия",
+      "badge": "Чехия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 480
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Фуллерс Лондон Прайд",
+      "description": "Бутылочное · Англия",
+      "badge": "Англия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 510
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Фуллерс Индия Пэйл Эль",
+      "description": "Бутылочное · Англия",
+      "badge": "Англия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 580
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Штигль Гольдбрау",
+      "description": "Бутылочное · Австрия",
+      "badge": "Австрия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 410
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Жигули Юбилейное",
+      "description": "Бутылочное · Россия",
+      "badge": "Россия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 320
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Бочкарев",
+      "description": "Бутылочное · Россия",
+      "badge": "Россия",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 320
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-butylochnoe",
+      "name": "Циндао",
+      "description": "Бутылочное · Китай",
+      "badge": "Китай",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,33 л",
+          "weight": "0,33 л",
+          "price": 350
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-bezalkogolnoe",
+      "name": "Аугустинер Хеллес Безалкогольное",
+      "description": "Безалкогольное · Германия",
+      "badge": "0,0",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 490
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-bezalkogolnoe",
+      "name": "Пауланер Вайсбир Безалкогольное",
+      "description": "Безалкогольное · Германия",
+      "badge": "0,0",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 490
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-bezalkogolnoe",
+      "name": "Битбургер 0,0",
+      "description": "Безалкогольное · Германия",
+      "badge": "0,0",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 490
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-bezalkogolnoe",
+      "name": "Майзель Вайс Безалкогольное",
+      "description": "Безалкогольное · Германия",
+      "badge": "0,0",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 490
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "pivo-bezalkogolnoe",
+      "name": "Хайнекен 0.0",
+      "description": "Безалкогольное · Нидерланды",
+      "badge": "0,0",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 420
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "sidr",
+      "name": "М. Бусто Сидра Дульсе",
+      "description": "Сидр · Испания",
+      "badge": "Испания",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,75 л",
+          "weight": "0,75 л",
+          "price": 1200
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "sidr",
+      "name": "М. Бусто Сидра Сека",
+      "description": "Сидр · Испания",
+      "badge": "Испания",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,7 л",
+          "weight": "0,7 л",
+          "price": 850
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "sidr",
+      "name": "Сидр де Бретань Брют",
+      "description": "Сидр · Франция",
+      "badge": "Франция",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,25 л",
+          "weight": "0,25 л",
+          "price": 420
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "sidr",
+      "name": "Сидр д'Азур Артизаналь",
+      "description": "Сидр · Франция",
+      "badge": "Франция",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,75 л",
+          "weight": "0,75 л",
+          "price": 1050
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "kvas",
+      "name": "Квас «Яхонт»",
+      "description": "Хлебный квас. Подаём охлаждённым.",
+      "badge": "",
+      "featured": false,
+      "image_url": "",
+      "sort_order": 0,
+      "variants": [
+        {
+          "name": "0,5 л",
+          "weight": "0,5 л",
+          "price": 380
+        },
+        {
+          "name": "1 л",
+          "weight": "1 л",
+          "price": 650
+        }
+      ],
+      "preparations": []
+    }
+  ]
+}

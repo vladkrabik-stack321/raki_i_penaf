@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админ-панель — Раки в Пене</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/admin.css?v=20261210-1">
+</head>
+<body>
+  <!-- Login -->
+  <section class="login-screen" id="loginScreen" hidden>
+    <div class="login-wrap">
+      <div class="login-brand">
+        <img src="/img/logo-full-light.svg" alt="Раки в Пене" width="230" height="43">
+        <p>Панель управления</p>
+      </div>
+      <form class="login-card" id="loginForm">
+        <p class="eyebrow">Вход в систему</p>
+        <h1>Добро пожаловать</h1>
+        <p class="login-sub">Введите учётные данные сотрудника.</p>
+        <label>Логин<input type="text" name="username" autocomplete="username" required autofocus></label>
+        <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+        <p class="form-error" id="loginError" hidden></p>
+        <button class="btn btn-primary btn-wide" type="submit" id="loginSubmit">Войти</button>
+      </form>
+      <a class="login-back" href="/">← Вернуться на сайт</a>
+    </div>
+  </section>
+
+  <!-- Application -->
+  <div class="app" id="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <img src="/img/logo-full-light.svg" alt="Раки в Пене" width="168" height="31">
+        <span>admin</span>
+      </div>
+      <nav class="side-nav" id="sideNav" aria-label="Разделы админ-панели">
+        <button class="nav-item is-active" type="button" data-section="dashboard" data-roles="admin">
+          <span class="nav-ico">▤</span> Обзор
+        </button>
+        <button class="nav-item" type="button" data-section="orders" data-roles="admin">
+          <span class="nav-ico">≡</span> Заказы <em class="nav-badge" id="newOrdersBadge" hidden>0</em>
+        </button>
+        <button class="nav-item" type="button" data-section="new-order" data-roles="admin manager">
+          <span class="nav-ico">＋</span> Новый заказ
+        </button>
+        <button class="nav-item" type="button" data-section="products" data-roles="admin manager">
+          <span class="nav-ico">◈</span> Меню
+        </button>
+        <button class="nav-item" type="button" data-section="categories" data-roles="admin">
+          <span class="nav-ico">▦</span> Категории
+        </button>
+        <button class="nav-item" type="button" data-section="staff" data-roles="admin">
+          <span class="nav-ico">◉</span> Сотрудники
+        </button>
+        <button class="nav-item" type="button" data-section="settings" data-roles="admin">
+          <span class="nav-ico">⚙</span> Настройки
+        </button>
+        <button class="nav-item" type="button" data-section="backup" data-roles="admin">
+          <span class="nav-ico">⤓</span> Резервная копия
+        </button>
+      </nav>
+      <div class="side-foot">
+        <a class="side-link" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <div class="user-box">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-meta">
+            <strong id="userName">—</strong>
+            <span id="userRole">—</span>
+          </div>
+          <button class="icon-btn" type="button" id="logoutBtn" title="Выйти" aria-label="Выйти">⏻</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="burger" type="button" id="burger" aria-label="Меню">☰</button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">Обзор</h1>
+          <p id="pageSubtitle">Сводка по заказам и меню</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="live-dot">на связи</span>
+          <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">Сайт ↗</a>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <!-- Dashboard -->
+        <section class="page" id="page-dashboard">
+          <div class="stats-grid" id="dashboardStats">
+            <div class="stat-card skeleton"></div>
+            <div class="stat-card skeleton"></div>
+            <div class="stat-card skeleton"></div>
+            <div class="stat-card skeleton"></div>
+          </div>
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div><p class="eyebrow">За последний месяц</p><h2>Последние заказы</h2></div>
+                <button class="text-btn" type="button" data-goto="orders">Все заказы →</button>
+              </div>
+              <div id="recentOrders" class="panel-body scroll-body"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div><p class="eyebrow">Аналитика</p><h2>Спрос</h2></div>
+                <span class="hint">за всё время</span>
+              </div>
+              <div id="topProducts" class="panel-body scroll-body"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Orders -->
+        <section class="page" id="page-orders" hidden>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <select id="orderStatusFilter" aria-label="Фильтр по статусу">
+                <option value="all">Все статусы</option>
+                <option value="pending_confirmation">Ждёт подтверждения</option>
+                <option value="confirmed">Подтверждён</option>
+                <option value="preparing">Готовится</option>
+                <option value="ready">Готов</option>
+                <option value="ready_for_pickup">Готов к выдаче</option>
+                <option value="out_for_delivery">В доставке</option>
+                <option value="completed">Выполнен</option>
+                <option value="cancelled">Отменён</option>
+              </select>
+              <input type="search" id="orderSearch" placeholder="Номер, имя или телефон">
+            </div>
+            <div class="toolbar-group">
+              <button class="btn btn-primary btn-sm" type="button" data-goto="new-order">+ Новый заказ</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="ordersRefresh">Обновить</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="data-table" id="ordersTable">
+                <thead>
+                  <tr><th>Заказ</th><th>Дата</th><th>Клиент</th><th>Получение</th><th>Сумма</th><th>Статус</th><th></th></tr>
+                </thead>
+                <tbody><tr><td colspan="7" class="table-empty">Загрузка…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- New order -->
+        <section class="page" id="page-new-order" hidden>
+          <div class="order-builder">
+            <article class="panel builder-panel">
+              <div class="panel-head">
+                <div><p class="eyebrow">Меню</p><h2>Выберите позиции</h2></div>
+                <input type="search" id="builderSearch" placeholder="Найти блюдо" aria-label="Поиск по меню">
+              </div>
+              <div class="panel-body builder-list" id="builderProducts">
+                <p class="table-empty">Загрузка…</p>
+              </div>
+            </article>
+
+            <div class="order-builder-side">
+              <form class="panel order-form" id="newOrderForm">
+                <div class="panel-head">
+                  <div><p class="eyebrow">Заказ</p><h2>Оформить заказ</h2></div>
+                </div>
+                <div class="panel-body form-grid">
+                  <label>Имя клиента<input type="text" id="o_name" required maxlength="80" autocomplete="off"></label>
+                  <label>Телефон<input type="tel" id="o_phone" required maxlength="30" autocomplete="off" placeholder="+7 (___) ___-__-__"></label>
+                  <label>Получение
+                    <select id="o_fulfillment">
+                      <option value="delivery">Доставка</option>
+                      <option value="pickup">Самовывоз</option>
+                    </select>
+                  </label>
+                  <label id="o_address_row">Адрес доставки<input type="text" id="o_address" maxlength="300" autocomplete="off"></label>
+                  <label class="span2">Комментарий<textarea id="o_comment" rows="2" maxlength="600" placeholder="Пожелания, время, детали"></textarea></label>
+                </div>
+                <div class="order-draft-wrap">
+                  <div class="order-draft-head">
+                    <span class="field-label">Состав заказа</span>
+                    <span class="hint" id="orderDraftCount">0 позиций</span>
+                  </div>
+                  <div class="order-draft" id="orderDraft">
+                    <p class="table-empty">Добавьте блюда из меню</p>
+                  </div>
+                  <div class="order-draft-total"><span>Итого</span><strong id="orderDraftTotal">0 ₽</strong></div>
+                </div>
+                <div class="form-actions">
+                  <span class="dialog-note">Оплата при получении</span>
+                  <button class="btn btn-primary" type="submit" id="newOrderSubmit">Создать заказ</button>
+                </div>
+              </form>
+
+              <article class="panel order-success" id="newOrderSuccess" hidden>
+                <p class="eyebrow">Готово</p>
+                <h2>Заказ создан</h2>
+                <p>Номер заказа <strong id="successCode">—</strong></p>
+                <p class="success-total" id="successTotal">0 ₽</p>
+                <p class="hint" id="newOrderSuccessNote">Заказ сохранён. Управлять заказами может только администратор.</p>
+                <div class="success-actions">
+                  <button class="btn btn-primary" type="button" id="newOrderAgain">Создать ещё</button>
+                  <button class="btn btn-ghost" type="button" id="newOrderGoOrders" data-goto="orders">К заказам</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Products -->
+        <section class="page" id="page-products" hidden>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <input type="search" id="productSearch" placeholder="Найти блюдо">
+              <select id="productCategoryFilter" aria-label="Фильтр по категории">
+                <option value="">Все категории</option>
+              </select>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" id="productAdd">+ Добавить блюдо</button>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="data-table" id="productsTable">
+                <thead>
+                  <tr><th>Название</th><th>Категория</th><th>Цены</th><th>Статус</th><th>Хит</th><th></th></tr>
+                </thead>
+                <tbody><tr><td colspan="6" class="table-empty">Загрузка…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="page" id="page-categories" hidden>
+          <div class="toolbar">
+            <p class="toolbar-note">Категории задают структуру меню на сайте. Удалить можно только пустую категорию.</p>
+            <button class="btn btn-primary btn-sm" type="button" id="categoryAdd">+ Новая категория</button>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="data-table" id="categoriesTable">
+                <thead>
+                  <tr><th>Название</th><th>Путь</th><th>Slug</th><th>Порядок</th><th>Блюда</th><th>Статус</th><th></th></tr>
+                </thead>
+                <tbody><tr><td colspan="7" class="table-empty">Загрузка…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Staff -->
+        <section class="page" id="page-staff" hidden>
+          <div class="toolbar">
+            <p class="toolbar-note">Роли: администратор — полный доступ; менеджер — создание заказов и просмотр меню. Остальные разделы менеджеру недоступны.</p>
+            <button class="btn btn-primary btn-sm" type="button" id="staffAdd">+ Сотрудник</button>
+          </div>
+          <div class="panel">
+            <div class="table-wrap">
+              <table class="data-table" id="staffTable">
+                <thead>
+                  <tr><th>Логин</th><th>Имя</th><th>Роль</th><th>Статус</th><th>Создан</th><th></th></tr>
+                </thead>
+                <tbody><tr><td colspan="6" class="table-empty">Загрузка…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="page" id="page-settings" hidden>
+          <form class="panel settings-form" id="settingsForm">
+            <div class="panel-head">
+              <div><p class="eyebrow">Витрина</p><h2>Контакты и доставка</h2></div>
+            </div>
+            <div class="panel-body form-grid">
+              <label>Название сайта<input type="text" name="site_name" maxlength="80"></label>
+              <label>Телефон<input type="text" name="phone" maxlength="40"></label>
+              <label>E-mail<input type="email" name="email" maxlength="120"></label>
+              <label>Часы работы<input type="text" name="hours" maxlength="120"></label>
+              <label class="span2">Адрес / город<input type="text" name="address" maxlength="240"></label>
+              <label class="span2">Условия доставки<textarea name="delivery_note" rows="3" maxlength="600"></textarea></label>
+              <label class="span2">Ссылка на соцсеть<input type="url" name="vk" maxlength="200" placeholder="https://vk.com/..."></label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="settingsSave">Сохранить настройки</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Backup -->
+        <section class="page" id="page-backup" hidden>
+          <article class="panel backup-panel">
+            <div class="backup-icon">⤓</div>
+            <h2>Резервная копия базы</h2>
+            <p>Скачайте снимок базы данных SQLite. Файл содержит товары, заказы, сотрудников и настройки. Храните его в защищённом месте.</p>
+            <a class="btn btn-primary" href="/api/v1/admin/backup" download>Скачать копию .db</a>
+            <p class="hint">Рекомендуем делать копию перед крупными изменениями меню и после рабочей смены.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Product dialog -->
+  <dialog class="admin-dialog wide" id="productDialog">
+    <form id="productForm" class="dialog-form">
+      <header class="dialog-head">
+        <div><p class="eyebrow" id="productDialogEyebrow">Меню</p><h2 id="productDialogTitle">Новое блюдо</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="dialog-body product-form-grid">
+        <div class="form-col">
+          <label>Название<input type="text" id="p_name" required maxlength="200"></label>
+          <label>Категория<select id="p_category" required></select></label>
+          <label>Описание<textarea id="p_description" rows="3" maxlength="600"></textarea></label>
+          <div class="form-row two">
+            <label>Бейдж<input type="text" id="p_badge" maxlength="40" placeholder="Хит, Новинка"></label>
+            <label>Порядок<input type="number" id="p_sort" value="0" step="1"></label>
+          </div>
+          <div class="form-row two">
+            <label class="check-line"><input type="checkbox" id="p_available" checked> Доступно для заказа</label>
+            <label class="check-line"><input type="checkbox" id="p_featured"> Показывать в хитах</label>
+          </div>
+          <div class="image-field">
+            <label>Фото (URL или загрузка)<input type="text" id="p_image" placeholder="/uploads/photo.jpg"></label>
+            <div class="upload-row">
+              <input type="file" id="p_image_file" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml">
+              <button class="btn btn-ghost btn-sm" type="button" id="p_image_upload">Загрузить</button>
+            </div>
+            <div class="image-preview" id="p_image_preview" hidden><img src="" alt=""></div>
+          </div>
+        </div>
+        <div class="form-col">
+          <div class="field-head">
+            <span class="field-label">Варианты и цены</span>
+            <button class="btn btn-ghost btn-sm" type="button" id="variantAdd">+ Вариант</button>
+          </div>
+          <div class="variant-rows" id="variantRows"></div>
+          <p class="hint">Цена в рублях. Для раков добавляйте размеры и вес отдельными вариантами.</p>
+          <label>Способы приготовления<textarea id="p_preparations" rows="4" placeholder="По одному на строку"></textarea></label>
+        </div>
+      </div>
+      <footer class="dialog-foot">
+        <span class="dialog-note" id="productFormNote"></span>
+        <button class="btn btn-ghost" type="button" data-close>Отмена</button>
+        <button class="btn btn-primary" type="submit" id="productSave">Сохранить</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Category dialog -->
+  <dialog class="admin-dialog" id="categoryDialog">
+    <form id="categoryForm" class="dialog-form">
+      <header class="dialog-head">
+        <div><p class="eyebrow">Структура меню</p><h2 id="categoryDialogTitle">Новая категория</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="dialog-body form-grid">
+        <label>Название<input type="text" id="c_name" required maxlength="120"></label>
+        <label>Slug<input type="text" id="c_slug" maxlength="120" placeholder="создаётся автоматически"></label>
+        <label class="span2">Родительская категория<select id="c_parent"><option value="0">— верхний уровень —</option></select></label>
+        <label class="span2">Описание<textarea id="c_description" rows="2" maxlength="300"></textarea></label>
+        <label>Порядок<input type="number" id="c_sort" value="0" step="1"></label>
+        <label class="check-line"><input type="checkbox" id="c_active" checked> Активна</label>
+      </div>
+      <footer class="dialog-foot">
+        <button class="btn btn-ghost" type="button" data-close>Отмена</button>
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Staff dialog -->
+  <dialog class="admin-dialog" id="staffDialog">
+    <form id="staffForm" class="dialog-form">
+      <header class="dialog-head">
+        <div><p class="eyebrow">Доступ</p><h2 id="staffDialogTitle">Новый сотрудник</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="dialog-body form-grid">
+        <label>Логин<input type="text" id="s_username" required minlength="3" maxlength="40" pattern="[a-z0-9._\-]+"></label>
+        <label>Имя в панели<input type="text" id="s_display" maxlength="80"></label>
+        <label class="span2">Пароль <span class="label-hint" id="s_password_hint">минимум 10 символов</span><input type="password" id="s_password" minlength="10" maxlength="72" autocomplete="new-password"></label>
+        <label>Роль<select id="s_role"><option value="manager">Менеджер</option><option value="admin">Администратор</option></select></label>
+        <label class="check-line" id="s_active_row" hidden><input type="checkbox" id="s_active" checked> Активен</label>
+      </div>
+      <footer class="dialog-foot">
+        <button class="btn btn-ghost" type="button" data-close>Отмена</button>
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Order dialog -->
+  <dialog class="admin-dialog wide" id="orderDialog">
+    <div class="dialog-form">
+      <header class="dialog-head">
+        <div><p class="eyebrow">Заказ</p><h2 id="orderDialogTitle">Заказ</h2></div>
+        <button class="icon-btn" type="button" data-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="dialog-body" id="orderDetail">
+        <p class="table-empty">Загрузка…</p>
+      </div>
+      <footer class="dialog-foot">
+        <button class="btn btn-ghost" type="button" data-close>Закрыть</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/js/admin.js?v=20261210-2" defer></script>
+</body>
+</html>

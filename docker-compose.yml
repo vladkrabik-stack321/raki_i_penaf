@@ -1,0 +1,36 @@
+name: raki-v-pene
+
+services:
+  app:
+    build: .
+    image: raki-v-pene:latest
+    container_name: raki-v-pene
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    environment:
+      ADDR: ":8080"
+      DB_PATH: /app/data/raki.db
+      UPLOADS_DIR: /app/uploads
+      BACKUP_DIR: /app/backups
+      SITE_URL: ${SITE_URL:-http://localhost:8080}
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET is required, copy .env.example to .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      # Приложение доступно только через Nginx на localhost.
+      TRUST_PROXY: ${TRUST_PROXY:-true}
+      TZ: ${TZ:-Asia/Yekaterinburg}
+    volumes:
+      - raki_data:/app/data
+      - raki_uploads:/app/uploads
+      - raki_backups:/app/backups
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/v1/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  raki_data:
+  raki_uploads:
+  raki_backups:

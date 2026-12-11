@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Раки в Пене — живые раки и морепродукты с доставкой в Тюмени</title>
+  <meta name="description" content="Живые и готовые раки, креветки, крабы и мидии. Готовим после заказа, доставляем по Тюмени ежедневно с 10:00 до 23:00.">
+  <meta name="theme-color" content="#b72c1a">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Раки в Пене — раки и морепродукты в Тюмени">
+  <meta property="og:description" content="Живые и готовые раки, креветки, крабы и мидии с доставкой по Тюмени.">
+  <meta property="og:image" content="/img/og-cover.jpg">
+  <link rel="preload" href="/fonts/CraftworkGroteskGX.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/img/hero-crayfish.jpg" as="image">
+  <link rel="stylesheet" href="/css/site.css?v=20261207-4">
+</head>
+<body>
+  <a class="skip-link" href="#menu">Перейти к меню</a>
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="topbar-item">Доставка · <span id="topbarCity">Тюмень</span> · <span id="topbarHours">ежедневно 10:00–23:00</span></span>
+      <span class="topbar-item topbar-phone"><button class="phone-copy" type="button" data-copy-phone title="Скопировать номер">+7 (903) 979-13-60</button></span>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Раки в Пене — на главную">
+        <img src="/img/logo-full-red.svg" alt="Раки в Пене" width="190" height="35">
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="header-phone" id="headerPhone" type="button" data-open-cart>
+          <span>Заказать</span>
+          <strong>+7 (903) 979-13-60</strong>
+        </button>
+        <button class="cart-button" id="cartOpen" type="button" aria-label="Открыть корзину">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8L6 7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 7V5.8A3 3 0 0 1 12 3a3 3 0 0 1 3 2.8V7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 11v4M15 11v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть навигацию" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Раки в Пене">
+      <img class="hero-img" src="/img/hero-crayfish.jpg" alt="Свежие раки на льду" width="1600" height="622">
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span id="heroCity">Тюмень</span> · доставка <span id="heroHours">с 10:00 до 23:00</span></p>
+          <h1>Раки и морепродукты<br>без лишних слов</h1>
+          <p class="hero-lead">Живые раки, креветки, камчатский краб и мидии. Готовим после заказа и привозим к вашему столу.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Смотреть меню</a>
+            <button class="btn btn-outline-light" type="button" data-open-cart>Позвонить и заказать</button>
+          </div>
+          <div class="hero-notes">
+            <span>Свежий улов</span>
+            <span>Готовим после заказа</span>
+            <span>Доставка по городу</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="/img/logo-icon-light.svg" alt="" width="54" height="55" aria-hidden="true">
+          <p class="hero-card-title">Живые раки</p>
+          <p class="hero-card-text">XXXL, XXL, XL, L и M — на выбор.</p>
+          <p class="hero-card-price">от 2 500 ₽ <span>/ кг</span></p>
+          <a class="hero-card-link" href="#menu">Выбрать раков →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Раки</span><i>·</i><span>Креветки</span><i>·</i><span>Камчатский краб</span><i>·</i><span>Мидии</span><i>·</i><span>Плато на льду</span><i>·</i>
+        <span>Раки</span><i>·</i><span>Креветки</span><i>·</i><span>Камчатский краб</span><i>·</i><span>Мидии</span><i>·</i><span>Плато на льду</span><i>·</i>
+      </div>
+    </section>
+
+    <section class="section featured-section" id="hits" aria-labelledby="hitsTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Выбор гостей</p>
+            <h2 id="hitsTitle">Хиты меню</h2>
+          </div>
+          <a class="text-link" href="#menu">Всё меню →</a>
+        </div>
+        <div class="featured-grid" id="featuredGrid" aria-live="polite">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu" aria-labelledby="menuTitle">
+      <div class="wrap">
+        <div class="section-head menu-head">
+          <div>
+            <p class="eyebrow">Меню</p>
+            <h2 id="menuTitle">Выбирайте и звоните</h2>
+            <p class="section-lead">Цены указаны за порцию или вес, указанный в названии. Соберите корзину — итоговую сумму покажем сразу. Заказ примем по телефону.</p>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input type="search" id="menuSearch" placeholder="Найти блюдо" aria-label="Поиск по меню" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="root-tabs" id="rootTabs" role="tablist" aria-label="Разделы меню"></div>
+          <div class="leaf-tabs" id="leafTabs" role="tablist" aria-label="Подразделы меню"></div>
+        </div>
+
+        <div class="menu-groups" id="menuGroups" aria-live="polite">
+          <div class="menu-loading"><span class="spinner"></span> Загружаем меню…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap about-grid">
+        <div class="about-media">
+          <img src="/img/about-crayfish.jpg" alt="Готовые раки на тарелке" loading="lazy" width="900" height="1011">
+          <div class="about-badge">
+            <strong id="aboutHours">10:00–23:00</strong>
+            <span>часы работы</span>
+          </div>
+        </div>
+        <div class="about-copy">
+          <p class="eyebrow">О нас</p>
+          <h2 id="aboutTitle">Раки в пене — это про вкус, а не про пафос</h2>
+          <p>Мы привозим живых раков и морепродукты. Город доставки — <span id="aboutCity">Тюмень</span>. Готовим небольшими партиями после заказа и подаём так, чтобы было удобно есть руками.</p>
+          <p>Варёные, жареные, в чесночном соусе или в пиве — способ приготовления выбираете вы. К заказу добавим лимон, соусы и всё, что нужно для хорошего вечера.</p>
+          <ul class="about-list">
+            <li><span>01</span>Живые раки пяти размеров — от M до XXXL</li>
+            <li><span>02</span>Креветки, камчатский краб, мидии и плато на льду</li>
+            <li><span>03</span>Кухня и бар: от завтраков до разливного пива</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section delivery-section" id="delivery" aria-labelledby="deliveryTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Доставка и самовывоз</p>
+            <h2 id="deliveryTitle">Как это работает</h2>
+          </div>
+          <p class="section-lead narrow">Соберите корзину на сайте, позвоните нам — оператор подтвердит состав, адрес и назовёт точную стоимость доставки.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Выбираете меню</h3>
+            <p>Добавляете раков и морепродукты в корзину. Для раков выбираете размер, вес и способ приготовления.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Звоните и подтверждаем</h3>
+            <p>Позвоните по номеру с сайта — оператор уточнит адрес, время и удобный способ оплаты.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Готовим и привозим</h3>
+            <p>Готовим после подтверждения и доставляем по городу <span id="deliveryCity">Тюмень</span> <span id="deliveryHoursInline">с 10:00 до 23:00</span>. Самовывоз — по договорённости.</p>
+          </article>
+        </div>
+        <div class="delivery-note">
+          <span class="delivery-note-mark">i</span>
+          <p id="deliveryNote">Стоимость и зону доставки уточнит оператор по телефону.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts-section" id="contacts" aria-labelledby="contactsTitle">
+      <div class="wrap contacts-grid">
+        <div class="contacts-copy">
+          <p class="eyebrow">Контакты</p>
+          <h2 id="contactsTitle">Свяжитесь с нами</h2>
+          <p>Принимаем заказы по телефону. Меню и корзину на сайте можно использовать, чтобы выбрать и посчитать сумму. Если нужна помощь — звоните.</p>
+          <div class="contact-list">
+            <button type="button" class="contact-row contact-row-button" data-copy-phone title="Скопировать номер">
+              <span class="contact-label">Телефон</span>
+              <span class="contact-value" id="contactPhone">+7 (903) 979-13-60</span>
+            </button>
+            <a href="mailto:info@rakipena.ru" class="contact-row">
+              <span class="contact-label">Почта</span>
+              <span class="contact-value" id="contactEmail">info@rakipena.ru</span>
+            </a>
+            <div class="contact-row">
+              <span class="contact-label">Часы работы</span>
+              <span class="contact-value" id="contactHours">Ежедневно 10:00 — 23:00</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Город</span>
+              <span class="contact-value" id="contactAddress">Тюмень · доставка по городу</span>
+            </div>
+            <a href="https://vk.com/rakipena_tmn" class="contact-row" id="contactVK" target="_blank" rel="noopener">
+              <span class="contact-label">Соцсеть</span>
+              <span class="contact-value">ВКонтакте</span>
+            </a>
+          </div>
+        </div>
+        <div class="contacts-card">
+          <img src="/img/logo-icon-red.svg" alt="" width="64" height="65" aria-hidden="true">
+          <h3>Хотите раков сегодня?</h3>
+          <p>Соберите корзину — покажем сумму и подскажем, как заказать по телефону.</p>
+          <button class="btn btn-primary" type="button" data-open-cart>Позвонить и заказать</button>
+          <a class="btn btn-ghost" href="#menu">Перейти в меню</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <img src="/img/logo-full-light.svg" alt="Раки в Пене" width="200" height="37" loading="lazy">
+        <p>Живые раки и морепродукты с доставкой по городу <span id="footerCity">Тюмень</span>.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Меню в подвале">
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="footer-contacts">
+        <button class="footer-phone" type="button" id="footerPhone" data-copy-phone title="Скопировать номер">+7 (903) 979-13-60</button>
+        <a href="mailto:info@rakipena.ru" id="footerEmail">info@rakipena.ru</a>
+        <span id="footerHours">Ежедневно 10:00 — 23:00</span>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© <span id="year">2026</span> <span id="footerSiteName">Раки в Пене</span></span>
+      <span id="footerAddress">Тюмень · доставка ежедневно</span>
+      <a href="/admin">Панель управления</a>
+    </div>
+  </footer>
+
+  <button class="cart-fab" id="cartFab" type="button" aria-label="Открыть корзину">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8L6 7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 7V5.8A3 3 0 0 1 12 3a3 3 0 0 1 3 2.8V7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+    <span id="cartFabTotal">Корзина</span>
+    <span class="cart-fab-count" id="cartFabCount" hidden>0</span>
+  </button>
+
+  <!-- Product dialog -->
+  <dialog class="modal product-modal" id="productModal" aria-labelledby="productModalTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close aria-label="Закрыть">×</button>
+      <div class="product-modal-media" id="productModalMedia" hidden>
+        <img id="productModalImage" src="" alt="">
+      </div>
+      <div class="product-modal-body">
+        <p class="eyebrow" id="productModalCategory">Меню</p>
+        <h2 id="productModalTitle">Блюдо</h2>
+        <p class="product-modal-desc" id="productModalDesc"></p>
+        <div class="option-block" id="variantBlock">
+          <p class="option-label">Выберите вариант</p>
+          <div class="variant-list" id="variantList" role="radiogroup" aria-label="Вариант"></div>
+        </div>
+        <div class="option-block" id="prepBlock" hidden>
+          <p class="option-label">Способ приготовления</p>
+          <div class="prep-list" id="prepList" role="radiogroup" aria-label="Способ приготовления"></div>
+        </div>
+        <div class="product-modal-footer">
+          <div class="qty-control">
+            <button type="button" id="qtyMinus" aria-label="Уменьшить количество">−</button>
+            <span id="qtyValue" aria-live="polite">1</span>
+            <button type="button" id="qtyPlus" aria-label="Увеличить количество">+</button>
+          </div>
+          <button class="btn btn-primary add-to-cart" type="button" id="addToCart">В корзину · <span id="modalPrice">0 ₽</span></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Cart drawer -->
+  <div class="drawer-overlay" id="cartOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Ваш заказ</p>
+        <h2>Корзина</h2>
+      </div>
+      <button class="modal-close" type="button" id="cartClose" aria-label="Закрыть корзину">×</button>
+    </div>
+    <div class="drawer-body" id="cartBody">
+      <div class="cart-empty">
+        <img src="/img/logo-icon-red.svg" alt="" width="52" height="53" aria-hidden="true">
+        <p>Пока пусто. Добавьте раков или морепродукты из меню — сумму посчитаем сразу.</p>
+        <a class="btn btn-primary" href="#menu" id="cartGoMenu">В меню</a>
+      </div>
+    </div>
+    <div class="drawer-foot" id="cartFoot" hidden>
+      <div id="cartSummary">
+        <div class="cart-total-row"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div>
+        <p class="cart-note">Стоимость доставки уточнит оператор.</p>
+      </div>
+      <div class="cart-order">
+        <p class="cart-order-label">Чтобы заказать, позвоните</p>
+        <p class="cart-order-phone" id="cartPhone">+7 (903) 979-13-60</p>
+        <button class="btn btn-primary btn-wide" type="button" data-copy-phone>Скопировать номер</button>
+        <p class="cart-call-note" id="cartCallNote">Ежедневно 10:00–23:00</p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/js/site.js?v=20261211-1" defer></script>
+</body>
+</html>

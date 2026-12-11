@@ -1,0 +1,12 @@
+.env
+*.exe
+*.exe~
+raki-v-pene
+*.db
+*.db-shm
+*.db-wal
+uploads/
+backups/
+raki-deploy.tar.gz
+*.tar.gz
+app.log
