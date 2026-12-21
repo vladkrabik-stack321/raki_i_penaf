@@ -1,109 +1,116 @@
 {
   "categories": [
     {
-      "slug": "raki",
-      "name": "Раки",
-      "parent": null,
-      "sort": 10,
-      "description": "Живые и готовые раки"
-    },
-    {
-      "slug": "zhivye-raki",
-      "name": "Живые раки",
-      "parent": "raki",
-      "sort": 1,
-      "description": "Свежие раки с доставкой"
-    },
-    {
-      "slug": "gotovye-raki",
-      "name": "Готовые раки",
-      "parent": "raki",
-      "sort": 2,
-      "description": "Приготовим по вашему выбору"
-    },
-    {
-      "slug": "moreprodukty",
-      "name": "Морепродукты",
-      "parent": null,
-      "sort": 20,
-      "description": "Креветки, крабы, мидии"
-    },
-    {
-      "slug": "krevetki",
-      "name": "Креветки",
-      "parent": "moreprodukty",
-      "sort": 1,
-      "description": "Магаданские креветки"
-    },
-    {
-      "slug": "zharenye-krevetki",
-      "name": "Жареные креветки",
-      "parent": "moreprodukty",
-      "sort": 2,
-      "description": "Тигровые креветки"
-    },
-    {
-      "slug": "krab",
-      "name": "Фаланги краба",
-      "parent": "moreprodukty",
-      "sort": 3,
-      "description": "Камчатский краб"
-    },
-    {
-      "slug": "midii",
-      "name": "Мидии",
-      "parent": "moreprodukty",
-      "sort": 4,
-      "description": "Мидии в соусах"
-    },
-    {
-      "slug": "plato",
-      "name": "Плато на льду",
-      "parent": "moreprodukty",
-      "sort": 5,
-      "description": "Ассорти морепродуктов"
-    },
-    {
       "slug": "kuhnya",
       "name": "Кухня",
       "parent": null,
-      "sort": 30,
-      "description": "Завтраки, закуски, горячее"
+      "sort": 10,
+      "description": "Завтраки, закуски, салаты, стрит-фуд и горячие блюда"
     },
     {
       "slug": "zavtraki",
       "name": "Завтраки",
       "parent": "kuhnya",
       "sort": 1,
-      "description": "С 10:00 до 13:00"
+      "description": ""
     },
     {
       "slug": "zakuski",
       "name": "Закуски",
       "parent": "kuhnya",
       "sort": 2,
-      "description": "К пиву и вину"
+      "description": ""
     },
     {
       "slug": "salaty",
       "name": "Салаты",
       "parent": "kuhnya",
       "sort": 3,
-      "description": "Свежие и сытные"
+      "description": ""
     },
     {
       "slug": "strit-fud",
       "name": "Стрит-фуд",
       "parent": "kuhnya",
       "sort": 4,
-      "description": "Быстро и вкусно"
+      "description": ""
     },
     {
       "slug": "goryachie",
       "name": "Горячие блюда",
       "parent": "kuhnya",
       "sort": 5,
-      "description": "Паста и рыба"
+      "description": ""
+    },
+    {
+      "slug": "moreprodukty",
+      "name": "Морепродукты",
+      "parent": null,
+      "sort": 20,
+      "description": "Креветки, крабы, плато на льду и мидии"
+    },
+    {
+      "slug": "krevetki",
+      "name": "Магаданские креветки",
+      "parent": "moreprodukty",
+      "sort": 1,
+      "description": ""
+    },
+    {
+      "slug": "zharenye-krevetki",
+      "name": "Тигровые креветки",
+      "parent": "moreprodukty",
+      "sort": 2,
+      "description": ""
+    },
+    {
+      "slug": "krab",
+      "name": "Фаланги краба",
+      "parent": "moreprodukty",
+      "sort": 3,
+      "description": ""
+    },
+    {
+      "slug": "plato",
+      "name": "Плато на льду",
+      "parent": "moreprodukty",
+      "sort": 4,
+      "description": ""
+    },
+    {
+      "slug": "midii",
+      "name": "Мидии",
+      "parent": "moreprodukty",
+      "sort": 5,
+      "description": ""
+    },
+    {
+      "slug": "raki",
+      "name": "Раки",
+      "parent": null,
+      "sort": 30,
+      "description": "Живые, варёные и жареные раки"
+    },
+    {
+      "slug": "zhivye-raki",
+      "name": "Раки живые",
+      "parent": "raki",
+      "sort": 1,
+      "description": ""
+    },
+    {
+      "slug": "raki-varenye",
+      "name": "Раки вареные",
+      "parent": "raki",
+      "sort": 2,
+      "description": ""
+    },
+    {
+      "slug": "raki-zharenye",
+      "name": "Раки жареные",
+      "parent": "raki",
+      "sort": 3,
+      "description": ""
     },
     {
       "slug": "bar",
@@ -150,201 +157,18 @@
   ],
   "products": [
     {
-      "category": "zhivye-raki",
-      "name": "Живые раки",
-      "description": "Свежие раки от проверенных хозяйств. Цена за 1 кг, размер указан в названии варианта.",
-      "badge": "Свежий улов",
-      "featured": true,
-      "image_url": "/img/feature-crayfish.jpg",
+      "category": "zavtraki",
+      "name": "Зеленая шакшука с креветками и страчателлой",
+      "description": "яйцо куриное, лук шалот, шпинат, лук порей, кабачки, зеленый горошек, вино белое сухое, тимьян, соль морская, перец черный, масло растительное, сливки 33%, креветки очищенные, сыр страчателла, хлеб гречишный, масло оливковое, лук резанец.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m01.jpg",
       "sort_order": 1,
       "variants": [
         {
-          "name": "XXXL (120+)",
-          "weight": "1 кг",
-          "price": 4500
-        },
-        {
-          "name": "XXL (100–120)",
-          "weight": "1 кг",
-          "price": 4000
-        },
-        {
-          "name": "XL (80–100)",
-          "weight": "1 кг",
-          "price": 3500
-        },
-        {
-          "name": "L (60–80)",
-          "weight": "1 кг",
-          "price": 3000
-        },
-        {
-          "name": "M (40–60)",
-          "weight": "1 кг",
-          "price": 2500
-        }
-      ],
-      "preparations": []
-    },
-    {
-      "category": "gotovye-raki",
-      "name": "Раки готовые",
-      "description": "Выберите размер, вес и способ приготовления. Подаём с лимоном и соусом.",
-      "badge": "Хит",
-      "featured": true,
-      "image_url": "/img/about-crayfish.jpg",
-      "sort_order": 2,
-      "variants": [
-        {
-          "name": "XXXL (120+) — 0,5 кг",
-          "weight": "0,5 кг",
-          "price": 3200
-        },
-        {
-          "name": "XXXL (120+) — 1 кг",
-          "weight": "1 кг",
-          "price": 6000
-        },
-        {
-          "name": "XXL (100–120) — 0,5 кг",
-          "weight": "0,5 кг",
-          "price": 2850
-        },
-        {
-          "name": "XXL (100–120) — 1 кг",
-          "weight": "1 кг",
-          "price": 5300
-        },
-        {
-          "name": "XL (80–100) — 0,5 кг",
-          "weight": "0,5 кг",
-          "price": 2500
-        },
-        {
-          "name": "XL (80–100) — 1 кг",
-          "weight": "1 кг",
-          "price": 4600
-        },
-        {
-          "name": "L (60–80) — 0,5 кг",
-          "weight": "0,5 кг",
-          "price": 2150
-        },
-        {
-          "name": "L (60–80) — 1 кг",
-          "weight": "1 кг",
-          "price": 3900
-        },
-        {
-          "name": "M (40–60) — 0,5 кг",
-          "weight": "0,5 кг",
-          "price": 1800
-        },
-        {
-          "name": "M (40–60) — 1 кг",
-          "weight": "1 кг",
-          "price": 3200
-        }
-      ],
-      "preparations": [
-        "Классические",
-        "В чесночном соусе",
-        "В азиатском стиле",
-        "В сливочно-томатном соусе",
-        "С чили-перцем",
-        "В сметане с чесноком и зеленью",
-        "В пиве",
-        "В пиве с аджикой",
-        "В пиве с лаймом",
-        "Пикантные"
-      ]
-    },
-    {
-      "category": "zakuski",
-      "name": "Гренки чесночные",
-      "description": "",
-      "badge": "",
-      "featured": false,
-      "image_url": "",
-      "sort_order": 0,
-      "variants": [
-        {
-          "name": "180 г",
-          "weight": "180 г",
-          "price": 550,
-          "sale_mode": ""
-        }
-      ],
-      "preparations": []
-    },
-    {
-      "category": "zakuski",
-      "name": "Креветки в панировке",
-      "description": "",
-      "badge": "",
-      "featured": false,
-      "image_url": "",
-      "sort_order": 0,
-      "variants": [
-        {
-          "name": "160 г",
-          "weight": "160 г",
-          "price": 850,
-          "sale_mode": ""
-        }
-      ],
-      "preparations": []
-    },
-    {
-      "category": "zakuski",
-      "name": "Риет с лососем и рикоттой",
-      "description": "",
-      "badge": "",
-      "featured": false,
-      "image_url": "",
-      "sort_order": 0,
-      "variants": [
-        {
-          "name": "180 г",
-          "weight": "180 г",
-          "price": 950,
-          "sale_mode": ""
-        }
-      ],
-      "preparations": []
-    },
-    {
-      "category": "zakuski",
-      "name": "Тар-тар из лосося",
-      "description": "Нежный лосось, цитрусы и хрустящие тосты. Свежая подача.",
-      "badge": "",
-      "featured": true,
-      "image_url": "/img/feature-crayfish.jpg",
-      "sort_order": 0,
-      "variants": [
-        {
-          "name": "190 г",
-          "weight": "190 г",
-          "price": 1250,
-          "sale_mode": ""
-        }
-      ],
-      "preparations": []
-    },
-    {
-      "category": "zakuski",
-      "name": "Тар-тар из тунца",
-      "description": "",
-      "badge": "",
-      "featured": false,
-      "image_url": "",
-      "sort_order": 0,
-      "variants": [
-        {
-          "name": "190 г",
-          "weight": "190 г",
-          "price": 1250,
-          "sale_mode": ""
+          "name": "340 г",
+          "weight": "340 г",
+          "price": 1100
         }
       ],
       "preparations": []
@@ -352,35 +176,16 @@
     {
       "category": "zavtraki",
       "name": "Французский омлет с камчатским крабом",
-      "description": "",
+      "description": "яйцо куриное, масло сливочное, масло растительное, соль морская, крабовое мясо, сыр творожный, сливки 33%, лук резанец, масло оливковое, помидоры узбекские.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m02.jpg",
+      "sort_order": 2,
       "variants": [
         {
           "name": "250 г",
           "weight": "250 г",
-          "price": 1250,
-          "sale_mode": ""
-        }
-      ],
-      "preparations": []
-    },
-    {
-      "category": "zavtraki",
-      "name": "Зелёная шакшука с креветками и страчателлой",
-      "description": "",
-      "badge": "",
-      "featured": false,
-      "image_url": "",
-      "sort_order": 0,
-      "variants": [
-        {
-          "name": "340 г",
-          "weight": "340 г",
-          "price": 1100,
-          "sale_mode": ""
+          "price": 1250
         }
       ],
       "preparations": []
@@ -388,53 +193,135 @@
     {
       "category": "zavtraki",
       "name": "Крок месье с лососем",
-      "description": "",
+      "description": "бриошь, соус бешамель (масло сливочное, мука, сливки 33%, тимьян, петрушка, соль морская, черный перец молотый), риет из лосося, яйцо куриное, сыр грюйер, соль морская.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m03.jpg",
+      "sort_order": 3,
       "variants": [
         {
           "name": "200 г",
           "weight": "200 г",
-          "price": 1290,
-          "sale_mode": ""
+          "price": 1290
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zakuski",
+      "name": "Тар-тар из лосося",
+      "description": "лосось филе, соевый соус, соль морская, авокадо, кунжут, лепешка ротти, соус гуакомоле.",
+      "badge": "",
+      "featured": true,
+      "image_url": "/img/products/m04.jpg",
+      "sort_order": 1,
+      "variants": [
+        {
+          "name": "190 г",
+          "weight": "190 г",
+          "price": 1250
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zakuski",
+      "name": "Тар-тар из тунца",
+      "description": "тунец филе, лепешка ротти, авокадо, соус гуакомоле, соус понзу, кунжут.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m05.jpg",
+      "sort_order": 2,
+      "variants": [
+        {
+          "name": "190 г",
+          "weight": "190 г",
+          "price": 1250
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zakuski",
+      "name": "Гренки чесночные",
+      "description": "хлеб бородинский, чесночная паста (масло растительное, чеснок свежий), соус (японский майонез, сметана, хрен столовый, петрушка), соль морская.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m06.jpg",
+      "sort_order": 3,
+      "variants": [
+        {
+          "name": "180 г",
+          "weight": "180 г",
+          "price": 550
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zakuski",
+      "name": "Риет с лососем и ротти",
+      "description": "лепешка ротти, риет с лососем (лосось филе, сыр творожный, соль морская, лимон, оливки, каперсы, лук резанец, заправка винегред (масло растительное, горчица дижонская, горчица зернистая, уксус бальзамический, соль морская, перец черный молотый, апельсины)",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m07.jpg",
+      "sort_order": 4,
+      "variants": [
+        {
+          "name": "180 г",
+          "weight": "180 г",
+          "price": 950
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zakuski",
+      "name": "Креветки в панировке",
+      "description": "креветки с/м, соус азия (соус свит чили, соус шрирача, соус кимчи), соль морская",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m08.jpg",
+      "sort_order": 5,
+      "variants": [
+        {
+          "name": "160 г",
+          "weight": "160 г",
+          "price": 850
         }
       ],
       "preparations": []
     },
     {
       "category": "salaty",
-      "name": "Салат панцанелла с креветкой",
-      "description": "",
+      "name": "Салат панацанелла с креветкой",
+      "description": "креветки очищенные отварные, гренки, помидоры узбекские, огурцы свежие, базилик, оливки, салат романо, каперсы, заправка винегред (масло растительное, горчица дижонская, горчица зернистая, уксус бальзамический, соль морская, перец черный молотый, апельсины)",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m09.jpg",
+      "sort_order": 1,
       "variants": [
         {
           "name": "270 г",
           "weight": "270 г",
-          "price": 1150,
-          "sale_mode": ""
+          "price": 1150
         }
       ],
       "preparations": []
     },
     {
       "category": "salaty",
-      "name": "Салат с дикой рукколой и креветкой",
-      "description": "",
+      "name": "Салат с дыней, рукколой и креветкой",
+      "description": "дыня свежая, креветки очищенные отварные, руккола, лук ялтинский, соль морская, перец черный молотый, масло растительное, огурцы ким чи (огурцы свежие, соус ким чи, масло кунжутное, мята, кунжут), соус дыня, паста чесночная (чеснок свежий, масло растительное, масло сливочное).",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m10.jpg",
+      "sort_order": 2,
       "variants": [
         {
-          "name": "185 г",
-          "weight": "185 г",
-          "price": 950,
-          "sale_mode": ""
+          "name": "165 г",
+          "weight": "165 г",
+          "price": 950
         }
       ],
       "preparations": []
@@ -442,17 +329,16 @@
     {
       "category": "salaty",
       "name": "Салат с магаданской креветкой",
-      "description": "",
+      "description": "магаданская креветка очищенная отварная, салат айсберг, салат романо, авокадо, помидоры узбекские, соус умами (японский майонез, мисо паста, соль морская, перец черный молотый, лимон), соль морская, лук резанец.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m11.jpg",
+      "sort_order": 3,
       "variants": [
         {
           "name": "245 г",
           "weight": "245 г",
-          "price": 1550,
-          "sale_mode": ""
+          "price": 1550
         }
       ],
       "preparations": []
@@ -460,17 +346,16 @@
     {
       "category": "salaty",
       "name": "Салат с раковыми шейками",
-      "description": "Свежие раковые шейки, зелень и лёгкая заправка.",
+      "description": "раковые шейки, помидоры узбекские, салат романо, салат айсберг, кинза, авокадо, апельсин, соль морская, заправка (соевый соус, соус свит чили, соус терияки, лайм, соль морская), кукуруза.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m12.jpg",
+      "sort_order": 4,
       "variants": [
         {
           "name": "225 г",
           "weight": "225 г",
-          "price": 1650,
-          "sale_mode": ""
+          "price": 1650
         }
       ],
       "preparations": []
@@ -478,35 +363,33 @@
     {
       "category": "strit-fud",
       "name": "Бургер с креветками",
-      "description": "Бриошь, сочные креветки, овощи и фирменный соус.",
+      "description": "булочка бриошь, котлета (креветка очищенная, молоко кокосовое, чесночная паста, лайм, соль морская, петрушка, перец чили, соус соевый, масло сливочное), соус сметанный, авокадо хасс, огурцы свежие, помидоры узбекские, соус лимон.",
       "badge": "",
       "featured": true,
-      "image_url": "/img/feature-crayfish.jpg",
-      "sort_order": 0,
+      "image_url": "/img/products/m13.jpg",
+      "sort_order": 1,
       "variants": [
         {
           "name": "290 г",
           "weight": "290 г",
-          "price": 1200,
-          "sale_mode": ""
+          "price": 1200
         }
       ],
       "preparations": []
     },
     {
       "category": "strit-fud",
-      "name": "Ролл с креветками",
-      "description": "",
+      "name": "Ролл с креветкой",
+      "description": "лепешка ротти, соус с копченой аджикой (майонез японский, аджика копченая), огурцы свежие, помидоры узбекские, салат айсберг, соус умами (японский майонез, мисо паста, соль морская, перец черный молотый, лимон), креветки очищенные отварные.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m14.jpg",
+      "sort_order": 2,
       "variants": [
         {
           "name": "240 г",
           "weight": "240 г",
-          "price": 850,
-          "sale_mode": ""
+          "price": 850
         }
       ],
       "preparations": []
@@ -514,17 +397,16 @@
     {
       "category": "strit-fud",
       "name": "Шаурма с крабом",
-      "description": "",
+      "description": "тортилья, мясо краба, помидоры узбекские, огурцы свежие, перец чили, соус умами (японский майонез, мисо паста, соль морская, перец черный молотый, лимон), салат айсберг, лимон, соус с копченой аджикой (майонез японский, аджика копченая)",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m15.jpg",
+      "sort_order": 3,
       "variants": [
         {
           "name": "340 г",
           "weight": "340 г",
-          "price": 1450,
-          "sale_mode": ""
+          "price": 1450
         }
       ],
       "preparations": []
@@ -532,17 +414,16 @@
     {
       "category": "strit-fud",
       "name": "Сэндвич с лососем",
-      "description": "",
+      "description": "бриошь, огурцы свежие, салат айсберг, соевый майонез (японский майонез, соус соевый, кунжут с ким чи, сок лайма), лосось филе, картофель фри, кетчуп.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m16.jpg",
+      "sort_order": 4,
       "variants": [
         {
           "name": "260/40 г",
           "weight": "260/40 г",
-          "price": 950,
-          "sale_mode": ""
+          "price": 950
         }
       ],
       "preparations": []
@@ -550,17 +431,16 @@
     {
       "category": "strit-fud",
       "name": "Сэндвич с тунцом",
-      "description": "",
+      "description": "бриошь, огурцы свежие, салат айсберг, тунец филе, чеснок свежий, картофель фри, кетчуп, соус витело-тоннатто.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m17.jpg",
+      "sort_order": 5,
       "variants": [
         {
           "name": "260/40 г",
           "weight": "260/40 г",
-          "price": 950,
-          "sale_mode": ""
+          "price": 950
         }
       ],
       "preparations": []
@@ -568,17 +448,16 @@
     {
       "category": "strit-fud",
       "name": "Батат",
-      "description": "",
+      "description": "картофель батат, соус (японский майонез, копченая аджика, сахарный сироп), соль морская.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m18.jpg",
+      "sort_order": 6,
       "variants": [
         {
-          "name": "200 г",
-          "weight": "200 г",
-          "price": 550,
-          "sale_mode": ""
+          "name": "130/40 г",
+          "weight": "130/40 г",
+          "price": 550
         }
       ],
       "preparations": []
@@ -586,17 +465,16 @@
     {
       "category": "strit-fud",
       "name": "Картофель фри",
-      "description": "",
+      "description": "картофель фри, соль морская, кетчуп.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m19.jpg",
+      "sort_order": 7,
       "variants": [
         {
-          "name": "100 г",
-          "weight": "100 г",
-          "price": 290,
-          "sale_mode": ""
+          "name": "160/40 г",
+          "weight": "160/40 г",
+          "price": 290
         }
       ],
       "preparations": []
@@ -604,35 +482,16 @@
     {
       "category": "goryachie",
       "name": "Лингвини с креветками",
-      "description": "",
+      "description": "паста лингвини, креветки очищенные, соус биск, каперсы, оливки, томаты очищенные, тимьян, паста чесночная (чеснок свежий, масло растительное, масло сливочное), соль морская, масло растительное, лайм, лук резанец",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m20.jpg",
+      "sort_order": 1,
       "variants": [
         {
           "name": "360 г",
           "weight": "360 г",
-          "price": 1150,
-          "sale_mode": ""
-        }
-      ],
-      "preparations": []
-    },
-    {
-      "category": "goryachie",
-      "name": "Мини-кальмары с запечённым картофелем",
-      "description": "",
-      "badge": "",
-      "featured": false,
-      "image_url": "",
-      "sort_order": 0,
-      "variants": [
-        {
-          "name": "280 г",
-          "weight": "280 г",
-          "price": 1100,
-          "sale_mode": ""
+          "price": 1150
         }
       ],
       "preparations": []
@@ -640,137 +499,145 @@
     {
       "category": "goryachie",
       "name": "Тальятелле с крабом",
-      "description": "",
+      "description": "паста тальятелле, краб, сливки 33%, стебель сельдерея, масло сливочное, паста чесночная (чеснок свежий, масло растительное, масло сливочное), помидоры свежие, лук резанец, масло оливковое, масло растительное.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m21.jpg",
+      "sort_order": 2,
       "variants": [
         {
           "name": "340 г",
           "weight": "340 г",
-          "price": 1550,
-          "sale_mode": ""
+          "price": 1550
         }
       ],
       "preparations": []
     },
     {
       "category": "goryachie",
-      "name": "Запечённый лосось, брокколи, шпинат",
-      "description": "",
+      "name": "Мини-кальмары с запечённым картофелем",
+      "description": "картофель бебе, кальмары мини фаршированные (креветки, масло сливочное, масло растительное, сливки 33%, соевый соус, тимьян), помидоры узбекские, лимон свежий, петрушка, паста чесночная (чеснок свежий, масло растительное, масло сливочное), соль морская, перец черный.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m22.jpg",
+      "sort_order": 3,
       "variants": [
         {
-          "name": "285 г",
-          "weight": "285 г",
-          "price": 1350,
-          "sale_mode": ""
+          "name": "280 г",
+          "weight": "280 г",
+          "price": 1100
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "goryachie",
+      "name": "Запеченный лосось с брокколи и шпинатом",
+      "description": "филе лосося, шпинат свежий, брокколи свежее, масло оливковое, соевый соус, масло сливочное, соль морская, соус апельсиновый (апельсины, винный уксус, сахар)",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m23.jpg",
+      "sort_order": 4,
+      "variants": [
+        {
+          "name": "265 г",
+          "weight": "265 г",
+          "price": 1350
         }
       ],
       "preparations": []
     },
     {
       "category": "krevetki",
-      "name": "Креветки магаданские в сливочно-томатном соусе",
-      "description": "Магаданские креветки в сливочно-томатном соусе. Вес указан в сыром виде.",
+      "name": "Магаданские креветки в томатно-сливочном соусе",
+      "description": "креветки очищенные, соус томатно-сливочный (сливки 33%, томаты протертые, соль морская, сахар, масло сливочное), базилик свежий",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m24.jpg",
+      "sort_order": 1,
       "variants": [
         {
-          "name": "400 г",
-          "weight": "400 г",
-          "price": 2250,
-          "sale_mode": ""
+          "name": "0,4 кг",
+          "weight": "0,4 кг",
+          "price": 2250
         },
         {
-          "name": "800 г",
-          "weight": "800 г",
-          "price": 4100,
-          "sale_mode": ""
+          "name": "0,8 кг",
+          "weight": "0,8 кг",
+          "price": 4100
         }
       ],
       "preparations": []
     },
     {
       "category": "krevetki",
-      "name": "Креветки магаданские классические",
-      "description": "Магаданские креветки, отварные. Вес указан в сыром виде.",
-      "badge": "",
+      "name": "Креветки магаданские в классическом бульоне",
+      "description": "креветки очищенные, соус с копченой аджикой (майонез японский, аджика копченая), лимон свежий, укроп свежий.",
+      "badge": "Хит",
       "featured": true,
-      "image_url": "/img/feature-crayfish.jpg",
-      "sort_order": 0,
+      "image_url": "/img/products/m25.jpg",
+      "sort_order": 2,
       "variants": [
         {
-          "name": "400 г",
-          "weight": "400 г",
-          "price": 2250,
-          "sale_mode": ""
+          "name": "0,4 кг",
+          "weight": "0,4 кг",
+          "price": 2250
         },
         {
-          "name": "800 г",
-          "weight": "800 г",
-          "price": 4100,
-          "sale_mode": ""
+          "name": "0,8 кг",
+          "weight": "0,8 кг",
+          "price": 4100
         }
       ],
       "preparations": []
     },
     {
       "category": "zharenye-krevetki",
-      "name": "Креветки тигровые в сладком чили",
-      "description": "",
+      "name": "Креветки тигровые жареные в сладком чили",
+      "description": "креветки с/м, соус азия (соус свит чили, соус шрирача, соус кимчи), соль морская, перец чили свежий",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m26.jpg",
+      "sort_order": 1,
       "variants": [
         {
-          "name": "150 г",
-          "weight": "150 г",
-          "price": 950,
-          "sale_mode": ""
+          "name": "160 г",
+          "weight": "160 г",
+          "price": 950
         }
       ],
       "preparations": []
     },
     {
       "category": "zharenye-krevetki",
-      "name": "Креветки тигровые в устричном соусе",
-      "description": "",
+      "name": "Креветки тигровые жареные в устричном соусе",
+      "description": "креветки с/м, соус устричный (соус соевый, соус устричный, масло кунжутное, лайм), кинза свежая",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m27.jpg",
+      "sort_order": 2,
       "variants": [
         {
-          "name": "150 г",
-          "weight": "150 г",
-          "price": 950,
-          "sale_mode": ""
+          "name": "160 г",
+          "weight": "160 г",
+          "price": 950
         }
       ],
       "preparations": []
     },
     {
       "category": "zharenye-krevetki",
-      "name": "Креветки тигровые в чесночной пасте",
-      "description": "",
+      "name": "Креветки тигровые жареные в чесночной пасте",
+      "description": "креветки с/м, паста чесночная (чеснок свежий, масло растительное, масло сливочное), петрушка свежая",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m28.jpg",
+      "sort_order": 3,
       "variants": [
         {
-          "name": "150 г",
-          "weight": "150 г",
-          "price": 950,
-          "sale_mode": ""
+          "name": "160 г",
+          "weight": "160 г",
+          "price": 950
         }
       ],
       "preparations": []
@@ -778,47 +645,300 @@
     {
       "category": "krab",
       "name": "Фаланги краба",
-      "description": "Фаланги камчатского краба. Подаём с лимоном.",
+      "description": "фаланги краба камчатского, лимон, соус том ям (лист лайма, паста том ям, томатная паста, кинза, молоко кокосовое, соус рыбный, лук репчатый, чесночная паста, перец чили свежий), соус с копченой аджикой (майонез японский, аджика копченая), сметана.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m29.jpg",
+      "sort_order": 1,
       "variants": [
         {
-          "name": "400 г",
-          "weight": "400 г",
-          "price": 4800,
-          "sale_mode": ""
+          "name": "0,4 кг",
+          "weight": "0,4 кг",
+          "price": 4800
         },
         {
-          "name": "800 г",
-          "weight": "800 г",
-          "price": 8800,
-          "sale_mode": ""
+          "name": "0,8 кг",
+          "weight": "0,8 кг",
+          "price": 8800
         }
       ],
       "preparations": []
     },
     {
-      "category": "midii",
-      "name": "Мидии дор блю",
-      "description": "",
+      "category": "plato",
+      "name": "Плато на льду",
+      "description": "креветки магаданские копченые, креветки магаданские вареные, креветки тигровые очищенные жареные, креветки тигровые копченые, соус том ям (лист лайма, паста том ям, томатная паста, кинза, молоко кокосовое, соус рыбный, лук репчатый, чесночная паста, перец чили свежий), соус с копченой аджикой (майонез японский, аджика копченая), лимон свежий, укроп свежий.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m30.jpg",
+      "sort_order": 1,
       "variants": [
         {
-          "name": "500 г",
-          "weight": "500 г",
-          "price": 1800,
-          "sale_mode": ""
+          "name": "0,4 кг",
+          "weight": "0,4 кг",
+          "price": 2750
+        },
+        {
+          "name": "0,8 кг",
+          "weight": "0,8 кг",
+          "price": 5100
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "zhivye-raki",
+      "name": "Раки живые",
+      "description": "раки живые",
+      "badge": "Свежий улов",
+      "featured": true,
+      "image_url": "/img/products/m31.jpg",
+      "sort_order": 1,
+      "variants": [
+        {
+          "name": "M 40/60",
+          "weight": "1 кг",
+          "price": 3000
+        },
+        {
+          "name": "L 60/80",
+          "weight": "1 кг",
+          "price": 3500
+        },
+        {
+          "name": "XL 80/100",
+          "weight": "1 кг",
+          "price": 4000
+        },
+        {
+          "name": "XXL 100/120",
+          "weight": "1 кг",
+          "price": 5000
+        },
+        {
+          "name": "XXXL 120+",
+          "weight": "1 кг",
+          "price": 6000
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-varenye",
+      "name": "Раки вареные в классическом бульоне",
+      "description": "бульон классический (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист), укроп, лимон, раки живые.",
+      "badge": "Хит",
+      "featured": true,
+      "image_url": "/img/products/m32.jpg",
+      "sort_order": 1,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 2150
         },
         {
           "name": "1 кг",
           "weight": "1 кг",
-          "price": 3100,
-          "sale_mode": ""
+          "price": 3500
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-varenye",
+      "name": "Раки вареные в пиве с лаймом",
+      "description": "бульон классический (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист, лайм, пиво), лист лайма, раки живые.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m33.jpg",
+      "sort_order": 2,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 2550
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 4500
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-varenye",
+      "name": "Раки вареные пикантные",
+      "description": "бульон пикантный (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист, чеснок свежий, перец чили молотый), перец чили свежий, лимон, раки живые.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m34.jpg",
+      "sort_order": 3,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 3100
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 5200
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-varenye",
+      "name": "Раки вареные в пиве с аджикой",
+      "description": "бульон классический (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист, лимон, пиво), аджика копченая, раки живые.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m32.jpg",
+      "sort_order": 4,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 3350
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 5900
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-varenye",
+      "name": "Раки вареные в пиве",
+      "description": "бульон классический (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист, пиво), лимон, раки живые.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m32.jpg",
+      "sort_order": 5,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 3700
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 6600
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-zharenye",
+      "name": "Раки жареные в азиатском стиле",
+      "description": "бульон пикантный (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист, чеснок свежий, перец чили молотый), соус азия (соус свит чили, соус шрирача, соус кимчи), кинза, масло сливочное, масло растительное, лайм, раки живые",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m35.jpg",
+      "sort_order": 1,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 2150
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 3500
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-zharenye",
+      "name": "Раки жареные в сливочно-томатном соусе",
+      "description": "бульон классический (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист), соус томатно-сливочный (сливки 33%, томаты протертые, соль морская, сахар, масло сливочное), базилик, лимон раки живые.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m36.jpg",
+      "sort_order": 2,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 2550
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 4500
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-zharenye",
+      "name": "Раки жареные в чесноке",
+      "description": "бульон классический (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист), паста чесночная (чеснок свежий, масло растительное, масло сливочное), петрушка, лимон, масло растительное, масло сливочное, раки живые.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m37.jpg",
+      "sort_order": 3,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 3100
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 5200
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-zharenye",
+      "name": "Раки жареные с чили перцем",
+      "description": "бульон пикантный (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист, чеснок свежий, перец чили молотый), перец чили свежий, лимон, масло растительное, масло сливочное, раки живые, паста чесночная (чеснок свежий, масло растительное, масло сливочное).",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m38.jpg",
+      "sort_order": 4,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 3350
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 5900
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "raki-zharenye",
+      "name": "Раки жареные в сметане с чесноком и зеленью",
+      "description": "бульон классический (вода питьевая, соль морская, перец душистый горошком, семя укропа, лавровый лист), паста чесночная (чеснок свежий, масло растительное, масло сливочное), укроп, сметана, петрушка, лимон, раки живые.",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m39.jpg",
+      "sort_order": 5,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 3700
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 6600
         }
       ],
       "preparations": []
@@ -826,47 +946,21 @@
     {
       "category": "midii",
       "name": "Мидии в белом вине",
-      "description": "",
+      "description": "мидии в/м, белое вино сухое, паста чесночная (чеснок свежий, масло растительное, масло сливочное), соль морская, тимьян, сахар, масло сливочное, хлеб гречишный",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m40.jpg",
+      "sort_order": 1,
       "variants": [
         {
-          "name": "500 г",
-          "weight": "500 г",
-          "price": 1800,
-          "sale_mode": ""
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 1800
         },
         {
           "name": "1 кг",
           "weight": "1 кг",
-          "price": 3100,
-          "sale_mode": ""
-        }
-      ],
-      "preparations": []
-    },
-    {
-      "category": "midii",
-      "name": "Мидии том ям",
-      "description": "",
-      "badge": "",
-      "featured": false,
-      "image_url": "",
-      "sort_order": 0,
-      "variants": [
-        {
-          "name": "500 г",
-          "weight": "500 г",
-          "price": 1800,
-          "sale_mode": ""
-        },
-        {
-          "name": "1 кг",
-          "weight": "1 кг",
-          "price": 3100,
-          "sale_mode": ""
+          "price": 3100
         }
       ],
       "preparations": []
@@ -874,71 +968,87 @@
     {
       "category": "midii",
       "name": "Мидии в сливочно-чесночном соусе",
-      "description": "Мидии в сливочном соусе с чесноком. Подаём с хлебом.",
-      "badge": "",
+      "description": "мидии в/м, паста чесночная (чеснок свежий, масло растительное, масло сливочное), сливки 33%, соль морская, тимьян, масло сливочное, хлеб гречишный",
+      "badge": "Хит",
       "featured": true,
-      "image_url": "/img/feature-crayfish.jpg",
-      "sort_order": 0,
+      "image_url": "/img/products/m41.jpg",
+      "sort_order": 2,
       "variants": [
         {
-          "name": "500 г",
-          "weight": "500 г",
-          "price": 1800,
-          "sale_mode": ""
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 1800
         },
         {
           "name": "1 кг",
           "weight": "1 кг",
-          "price": 3100,
-          "sale_mode": ""
+          "price": 3100
         }
       ],
       "preparations": []
     },
     {
       "category": "midii",
-      "name": "Мидии в томатном соусе с зеленью",
-      "description": "",
+      "name": "Мидии дор блю",
+      "description": "мидии в/м, соус дор блю (сливки 33%, сыр дор блю, соль морская, паста чесночная) хлеб гречишный, петрушка",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m42.jpg",
+      "sort_order": 3,
       "variants": [
         {
-          "name": "500 г",
-          "weight": "500 г",
-          "price": 1800,
-          "sale_mode": ""
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 1800
         },
         {
           "name": "1 кг",
           "weight": "1 кг",
-          "price": 3100,
-          "sale_mode": ""
+          "price": 3100
         }
       ],
       "preparations": []
     },
     {
-      "category": "plato",
-      "name": "Плато на льду — тигровая отварная и копчёная, магаданская отварная и копчёная креветка",
-      "description": "",
+      "category": "midii",
+      "name": "Мидии том ям",
+      "description": "мидии в/м, соус том ям (лист лайма, паста том ям, томатная паста, кинза, молоко кокосовое, соус рыбный, лук репчатый, чесночная паста, перец чили свежий), кинза свежая, хлеб гречишный, лук репчатый.",
       "badge": "",
       "featured": false,
-      "image_url": "",
-      "sort_order": 0,
+      "image_url": "/img/products/m43.jpg",
+      "sort_order": 4,
       "variants": [
         {
-          "name": "400 г",
-          "weight": "400 г",
-          "price": 2750,
-          "sale_mode": ""
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 1800
         },
         {
-          "name": "800 г",
-          "weight": "800 г",
-          "price": 5100,
-          "sale_mode": ""
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 3100
+        }
+      ],
+      "preparations": []
+    },
+    {
+      "category": "midii",
+      "name": "Мидии в томатном соусе",
+      "description": "мидии в/м, соус томатно-сливочный (сливки 33%, томаты протертые, соль морская, сахар, масло сливочное), помидоры свежие, базилик, хлеб гречишный",
+      "badge": "",
+      "featured": false,
+      "image_url": "/img/products/m44.jpg",
+      "sort_order": 5,
+      "variants": [
+        {
+          "name": "0,5 кг",
+          "weight": "0,5 кг",
+          "price": 1800
+        },
+        {
+          "name": "1 кг",
+          "weight": "1 кг",
+          "price": 3100
         }
       ],
       "preparations": []
@@ -949,7 +1059,7 @@
       "description": "Разливное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p38.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -979,7 +1089,7 @@
       "description": "Разливное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p39.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1009,7 +1119,7 @@
       "description": "Разливное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p40.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1039,7 +1149,7 @@
       "description": "Разливное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p41.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1069,7 +1179,7 @@
       "description": "Разливное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p42.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1099,7 +1209,7 @@
       "description": "Разливное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p43.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1129,7 +1239,7 @@
       "description": "Разливное · Чехия",
       "badge": "Чехия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p44.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1159,7 +1269,7 @@
       "description": "Разливное · Чехия",
       "badge": "Чехия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p45.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1189,7 +1299,7 @@
       "description": "Разливное · Ирландия",
       "badge": "Ирландия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p46.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1219,7 +1329,7 @@
       "description": "Разливное · Россия",
       "badge": "Россия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p47.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1249,7 +1359,7 @@
       "description": "Бутылочное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p48.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1266,7 +1376,7 @@
       "description": "Бутылочное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p49.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1283,7 +1393,7 @@
       "description": "Бутылочное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p50.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1300,7 +1410,7 @@
       "description": "Бутылочное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p51.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1317,7 +1427,7 @@
       "description": "Бутылочное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p52.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1334,7 +1444,7 @@
       "description": "Бутылочное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p53.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1351,7 +1461,7 @@
       "description": "Бутылочное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p54.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1368,7 +1478,7 @@
       "description": "Бутылочное · Германия",
       "badge": "Германия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p55.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1385,7 +1495,7 @@
       "description": "Бутылочное · Чехия",
       "badge": "Чехия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p56.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1402,7 +1512,7 @@
       "description": "Бутылочное · Чехия",
       "badge": "Чехия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p57.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1419,7 +1529,7 @@
       "description": "Бутылочное · Чехия",
       "badge": "Чехия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p58.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1436,7 +1546,7 @@
       "description": "Бутылочное · Чехия",
       "badge": "Чехия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p59.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1453,7 +1563,7 @@
       "description": "Бутылочное · Чехия",
       "badge": "Чехия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p60.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1470,7 +1580,7 @@
       "description": "Бутылочное · Чехия",
       "badge": "Чехия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p61.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1487,7 +1597,7 @@
       "description": "Бутылочное · Англия",
       "badge": "Англия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p62.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1504,7 +1614,7 @@
       "description": "Бутылочное · Англия",
       "badge": "Англия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p63.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1521,7 +1631,7 @@
       "description": "Бутылочное · Австрия",
       "badge": "Австрия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p64.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1538,7 +1648,7 @@
       "description": "Бутылочное · Россия",
       "badge": "Россия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p65.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1555,7 +1665,7 @@
       "description": "Бутылочное · Россия",
       "badge": "Россия",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p66.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1572,7 +1682,7 @@
       "description": "Бутылочное · Китай",
       "badge": "Китай",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p67.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1589,7 +1699,7 @@
       "description": "Безалкогольное · Германия",
       "badge": "0,0",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p68.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1606,7 +1716,7 @@
       "description": "Безалкогольное · Германия",
       "badge": "0,0",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p69.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1623,7 +1733,7 @@
       "description": "Безалкогольное · Германия",
       "badge": "0,0",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p70.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1640,7 +1750,7 @@
       "description": "Безалкогольное · Германия",
       "badge": "0,0",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p71.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1657,7 +1767,7 @@
       "description": "Безалкогольное · Нидерланды",
       "badge": "0,0",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p72.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1674,7 +1784,7 @@
       "description": "Сидр · Испания",
       "badge": "Испания",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p73.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1691,7 +1801,7 @@
       "description": "Сидр · Испания",
       "badge": "Испания",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p74.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1708,7 +1818,7 @@
       "description": "Сидр · Франция",
       "badge": "Франция",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p75.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1725,7 +1835,7 @@
       "description": "Сидр · Франция",
       "badge": "Франция",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p76.jpg",
       "sort_order": 0,
       "variants": [
         {
@@ -1742,7 +1852,7 @@
       "description": "Хлебный квас. Подаём охлаждённым.",
       "badge": "",
       "featured": false,
-      "image_url": "",
+      "image_url": "/img/products/p77.jpg",
       "sort_order": 0,
       "variants": [
         {

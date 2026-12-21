@@ -86,6 +86,7 @@ type Order struct {
 	PaymentStatus string      `json:"payment_status"`
 	Status        string      `json:"status"`
 	Total         int64       `json:"total"`
+	Source        string      `json:"source"`
 	CreatedAt     string      `json:"created_at"`
 	UpdatedAt     string      `json:"updated_at"`
 	Items         []OrderLine `json:"items"`
@@ -260,6 +261,11 @@ const (
 	StatusOutForDelivery      = "out_for_delivery"
 	StatusCompleted           = "completed"
 	StatusCancelled           = "cancelled"
+)
+
+const (
+	OrderSourceAdmin   = "admin"
+	OrderSourceWebsite = "website"
 )
 
 var allowedOrderStatuses = map[string]bool{

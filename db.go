@@ -95,6 +95,7 @@ CREATE TABLE IF NOT EXISTS orders (
 	payment_status TEXT NOT NULL DEFAULT 'unpaid',
 	status TEXT NOT NULL DEFAULT 'pending_confirmation',
 	total INTEGER NOT NULL,
+	source TEXT NOT NULL DEFAULT 'admin',
 	created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -175,6 +176,18 @@ func openDB(path string) (*sql.DB, error) {
 		db.Close()
 		return nil, fmt.Errorf("migrate staff roles: %w", err)
 	}
+	if err = migrateOrderSource(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("migrate order source: %w", err)
+	}
+	if err = migrateMenuV2(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("migrate menu v2: %w", err)
+	}
+	if err = applyProductImages(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("product images: %w", err)
+	}
 	if err = db.Ping(); err != nil {
 		db.Close()
 		return nil, err
@@ -225,6 +238,173 @@ func migrateStaffRoles(db *sql.DB) error {
 		return err
 	}
 	log.Println("migration: staff roles reduced to admin and manager")
+	return nil
+}
+
+// migrateOrderSource adds the source column to databases created before
+// website checkout existed. Existing orders belong to the admin panel.
+func migrateOrderSource(db *sql.DB) error {
+	rows, err := db.Query(`PRAGMA table_info(orders)`)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	hasSource := false
+	for rows.Next() {
+		var cid, notNull, pk int
+		var name, ctype string
+		var dflt sql.NullString
+		if err := rows.Scan(&cid, &name, &ctype, &notNull, &dflt, &pk); err != nil {
+			return err
+		}
+		if name == "source" {
+			hasSource = true
+		}
+	}
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	if hasSource {
+		return nil
+	}
+	if _, err := db.Exec(`ALTER TABLE orders ADD COLUMN source TEXT NOT NULL DEFAULT 'admin'`); err != nil {
+		return err
+	}
+	log.Println("migration: orders.source column added")
+	return nil
+}
+
+// defaultProductImages maps seed products to bundled photos. Food positions use
+// the customer's own photos (m01–m44); bar positions keep the previously
+// selected stock photos (p38–p77).
+var defaultProductImages = map[string]string{
+	"zavtraki/Зеленая шакшука с креветками и страчателлой":          "/img/products/m01.jpg",
+	"zavtraki/Французский омлет с камчатским крабом":                "/img/products/m02.jpg",
+	"zavtraki/Крок месье с лососем":                                 "/img/products/m03.jpg",
+	"zakuski/Тар-тар из лосося":                                     "/img/products/m04.jpg",
+	"zakuski/Тар-тар из тунца":                                      "/img/products/m05.jpg",
+	"zakuski/Гренки чесночные":                                      "/img/products/m06.jpg",
+	"zakuski/Риет с лососем и ротти":                                "/img/products/m07.jpg",
+	"zakuski/Креветки в панировке":                                  "/img/products/m08.jpg",
+	"salaty/Салат панацанелла с креветкой":                          "/img/products/m09.jpg",
+	"salaty/Салат с дыней, рукколой и креветкой":                    "/img/products/m10.jpg",
+	"salaty/Салат с магаданской креветкой":                          "/img/products/m11.jpg",
+	"salaty/Салат с раковыми шейками":                               "/img/products/m12.jpg",
+	"strit-fud/Бургер с креветками":                                 "/img/products/m13.jpg",
+	"strit-fud/Ролл с креветкой":                                    "/img/products/m14.jpg",
+	"strit-fud/Шаурма с крабом":                                     "/img/products/m15.jpg",
+	"strit-fud/Сэндвич с лососем":                                   "/img/products/m16.jpg",
+	"strit-fud/Сэндвич с тунцом":                                    "/img/products/m17.jpg",
+	"strit-fud/Батат":                                               "/img/products/m18.jpg",
+	"strit-fud/Картофель фри":                                       "/img/products/m19.jpg",
+	"goryachie/Лингвини с креветками":                               "/img/products/m20.jpg",
+	"goryachie/Тальятелле с крабом":                                 "/img/products/m21.jpg",
+	"goryachie/Мини-кальмары с запечённым картофелем":               "/img/products/m22.jpg",
+	"goryachie/Запеченный лосось с брокколи и шпинатом":             "/img/products/m23.jpg",
+	"krevetki/Магаданские креветки в томатно-сливочном соусе":       "/img/products/m24.jpg",
+	"krevetki/Креветки магаданские в классическом бульоне":          "/img/products/m25.jpg",
+	"zharenye-krevetki/Креветки тигровые жареные в сладком чили":    "/img/products/m26.jpg",
+	"zharenye-krevetki/Креветки тигровые жареные в устричном соусе": "/img/products/m27.jpg",
+	"zharenye-krevetki/Креветки тигровые жареные в чесночной пасте": "/img/products/m28.jpg",
+	"krab/Фаланги краба":                                            "/img/products/m29.jpg",
+	"plato/Плато на льду":                                           "/img/products/m30.jpg",
+	"zhivye-raki/Раки живые":                                        "/img/products/m31.jpg",
+	"raki-varenye/Раки вареные в классическом бульоне":              "/img/products/m32.jpg",
+	"raki-varenye/Раки вареные в пиве с лаймом":                     "/img/products/m33.jpg",
+	"raki-varenye/Раки вареные пикантные":                           "/img/products/m34.jpg",
+	"raki-varenye/Раки вареные в пиве с аджикой":                    "/img/products/m32.jpg",
+	"raki-varenye/Раки вареные в пиве":                              "/img/products/m32.jpg",
+	"raki-zharenye/Раки жареные в азиатском стиле":                  "/img/products/m35.jpg",
+	"raki-zharenye/Раки жареные в сливочно-томатном соусе":          "/img/products/m36.jpg",
+	"raki-zharenye/Раки жареные в чесноке":                          "/img/products/m37.jpg",
+	"raki-zharenye/Раки жареные с чили перцем":                      "/img/products/m38.jpg",
+	"raki-zharenye/Раки жареные в сметане с чесноком и зеленью":     "/img/products/m39.jpg",
+	"midii/Мидии в белом вине":                                      "/img/products/m40.jpg",
+	"midii/Мидии в сливочно-чесночном соусе":                        "/img/products/m41.jpg",
+	"midii/Мидии дор блю":                                           "/img/products/m42.jpg",
+	"midii/Мидии том ям":                                            "/img/products/m43.jpg",
+	"midii/Мидии в томатном соусе":                                  "/img/products/m44.jpg",
+	"pivo-razlivnoe/Айингер Лагер Хелль":                            "/img/products/p38.jpg",
+	"pivo-razlivnoe/Вогельсбергер Шопхен Хеллес":                    "/img/products/p39.jpg",
+	"pivo-razlivnoe/Пауланер — Оридж. Мюнх. Хелль":                  "/img/products/p40.jpg",
+	"pivo-razlivnoe/Радебергер Пилснер":                             "/img/products/p41.jpg",
+	"pivo-razlivnoe/Хофбр. Траунштайн Хеллес":                       "/img/products/p42.jpg",
+	"pivo-razlivnoe/Якобинус Клостербир Хефевайцен":                 "/img/products/p43.jpg",
+	"pivo-razlivnoe/Будвайзер Будвар":                               "/img/products/p44.jpg",
+	"pivo-razlivnoe/Рогозец Двенадцать":                             "/img/products/p45.jpg",
+	"pivo-razlivnoe/Гиннес":                                         "/img/products/p46.jpg",
+	"pivo-razlivnoe/Жигули барное EXPORT":                           "/img/products/p47.jpg",
+	"pivo-butylochnoe/Айингер Брой-Вайс":                            "/img/products/p48.jpg",
+	"pivo-butylochnoe/Вайенштефанер Хефе-Вайсбир":                   "/img/products/p49.jpg",
+	"pivo-butylochnoe/Майзель Вайс Оригинал":                        "/img/products/p50.jpg",
+	"pivo-butylochnoe/Хакер-Пшорр Мюнхнер Хелль":                    "/img/products/p51.jpg",
+	"pivo-butylochnoe/Хофброй Мюнхен Вайс":                          "/img/products/p52.jpg",
+	"pivo-butylochnoe/Пауланер Хефе-Вайсбир":                        "/img/products/p53.jpg",
+	"pivo-butylochnoe/Францисканер Хефе-Вайсбир":                    "/img/products/p54.jpg",
+	"pivo-butylochnoe/Шнайдер Вайс Тап 6":                           "/img/products/p55.jpg",
+	"pivo-butylochnoe/Пилснер Урквелл":                              "/img/products/p56.jpg",
+	"pivo-butylochnoe/Будвайзер Будвар":                             "/img/products/p57.jpg",
+	"pivo-butylochnoe/Козел Премиум":                                "/img/products/p58.jpg",
+	"pivo-butylochnoe/Старопрамен Премиум":                          "/img/products/p59.jpg",
+	"pivo-butylochnoe/Радегаст Ратар":                               "/img/products/p60.jpg",
+	"pivo-butylochnoe/Крушовице Светле":                             "/img/products/p61.jpg",
+	"pivo-butylochnoe/Фуллерс Лондон Прайд":                         "/img/products/p62.jpg",
+	"pivo-butylochnoe/Фуллерс Индия Пэйл Эль":                       "/img/products/p63.jpg",
+	"pivo-butylochnoe/Штигль Гольдбрау":                             "/img/products/p64.jpg",
+	"pivo-butylochnoe/Жигули Юбилейное":                             "/img/products/p65.jpg",
+	"pivo-butylochnoe/Бочкарев":                                     "/img/products/p66.jpg",
+	"pivo-butylochnoe/Циндао":                                       "/img/products/p67.jpg",
+	"pivo-bezalkogolnoe/Аугустинер Хеллес Безалкогольное":           "/img/products/p68.jpg",
+	"pivo-bezalkogolnoe/Пауланер Вайсбир Безалкогольное":            "/img/products/p69.jpg",
+	"pivo-bezalkogolnoe/Битбургер 0,0":                              "/img/products/p70.jpg",
+	"pivo-bezalkogolnoe/Майзель Вайс Безалкогольное":                "/img/products/p71.jpg",
+	"pivo-bezalkogolnoe/Хайнекен 0.0":                               "/img/products/p72.jpg",
+	"sidr/М. Бусто Сидра Дульсе":                                    "/img/products/p73.jpg",
+	"sidr/М. Бусто Сидра Сека":                                      "/img/products/p74.jpg",
+	"sidr/Сидр де Бретань Брют":                                     "/img/products/p75.jpg",
+	"sidr/Сидр д'Азур Артизаналь":                                   "/img/products/p76.jpg",
+	"kvas/Квас «Яхонт»":                                             "/img/products/p77.jpg",
+}
+
+// applyProductImages fills product photos that are empty or still point at the
+// old generic placeholders. Images uploaded or chosen by an administrator are
+// never overwritten, and the migration runs only once per database.
+func applyProductImages(db *sql.DB) error {
+	var applied string
+	_ = db.QueryRow(`SELECT value FROM settings WHERE key='product_images_v2'`).Scan(&applied)
+	if applied == "1" {
+		return nil
+	}
+	tx, err := db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	updated := 0
+	for key, imageURL := range defaultProductImages {
+		parts := strings.SplitN(key, "/", 2)
+		if len(parts) != 2 {
+			continue
+		}
+		res, err := tx.Exec(`UPDATE products SET image_url=?, updated_at=?
+			WHERE name=? AND category_id IN (SELECT id FROM categories WHERE slug=?)
+			  AND (TRIM(image_url)='' OR image_url IN ('/img/feature-crayfish.jpg','/img/about-crayfish.jpg'))`,
+			imageURL, nowString(), parts[1], parts[0])
+		if err != nil {
+			return err
+		}
+		n, _ := res.RowsAffected()
+		updated += int(n)
+	}
+	if _, err = tx.Exec(`INSERT INTO settings(key,value) VALUES('product_images_v2','1') ON CONFLICT(key) DO UPDATE SET value='1'`); err != nil {
+		return err
+	}
+	if err = tx.Commit(); err != nil {
+		return err
+	}
+	if updated > 0 {
+		log.Printf("migration: assigned photos to %d products", updated)
+	}
 	return nil
 }
 
@@ -284,7 +464,8 @@ func seedIfNeeded(db *sql.DB, seedPath string) error {
 	}
 	seedData, err := os.ReadFile(seedPath)
 	if err != nil {
-		return fmt.Errorf("read menu seed %q: %w", seedPath, err)
+		log.Printf("seed: cannot read %q (%v), using embedded menu", seedPath, err)
+		seedData = embeddedMenuSeed
 	}
 	var catalog seedFile
 	if err := json.Unmarshal(seedData, &catalog); err != nil {

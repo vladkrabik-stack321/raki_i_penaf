@@ -138,6 +138,49 @@
     return `<span class="badge ${meta.cls}">${escapeHtml(meta.label)}</span>`;
   }
 
+  function sourceBadge(source) {
+    const isWebsite = source === "website";
+    return `<span class="source-badge ${isWebsite ? "is-website" : "is-admin"}">${isWebsite ? "Сайт" : "Панель"}</span>`;
+  }
+
+  function sizeToken(name) {
+    const match = String(name || "").match(/\b(XXXL|XXL|XL|L|M)\b/);
+    return match ? match[1] : "";
+  }
+
+  function variantBadge(variant) {
+    const size = sizeToken(variant && variant.name);
+    if (size) return { label: size, cls: "size-" + size.toLowerCase(), isSize: true };
+    const weight = String((variant && variant.weight) || "").trim();
+    const name = String((variant && variant.name) || "").trim();
+    const label = weight || name || "Порция";
+    const lower = label.toLowerCase();
+    let cls = "unit-portion";
+    if (/кг|гр|(^|[^а-яё])г($|[^а-яё])/i.test(lower)) cls = "unit-weight";
+    else if (/мл|литр|(^|[^а-яё])л($|[^а-яё])/i.test(lower)) cls = "unit-volume";
+    return { label, cls, isSize: false };
+  }
+
+  function variantBadgeSpan(badge) {
+    return `<span class="variant-badge ${badge.cls}">${escapeHtml(badge.label)}</span>`;
+  }
+
+  function variantDisplay(variant) {
+    const name = String((variant && variant.name) || "").trim();
+    const weight = String((variant && variant.weight) || "").trim();
+    const badge = variantBadge(variant);
+    if (!badge.isSize) {
+      return { badge, title: name.toLowerCase() === badge.label.toLowerCase() ? "" : name };
+    }
+    let rest = name.replace(badge.label, "").replace(/^[\s—–\-·|]+/, "").trim();
+    rest = rest.replace(/^\(([^)]*)\)\s*(?:[—–·\-]\s*)?/, "$1 · ");
+    rest = rest.replace(/\s*[—–]\s*/g, " · ").replace(/\s*·\s*/g, " · ").replace(/^\s*·\s*|\s*·\s*$/g, "").trim();
+    if (weight && !rest.toLowerCase().includes(weight.toLowerCase())) {
+      rest = rest ? `${rest} · ${weight}` : weight;
+    }
+    return { badge, title: rest };
+  }
+
   function openDialog(id) {
     const dialog = document.getElementById(id);
     if (dialog && !dialog.open) dialog.showModal();
@@ -494,14 +537,34 @@
 
   function variantRowHTML(variant = {}) {
     const price = variant.price != null ? (Number(variant.price) / 100) : "";
+    const badge = variantBadge({ name: variant.name || "", weight: variant.weight || "" });
+    const hasBadge = Boolean(String(variant.name || "").trim() || String(variant.weight || "").trim());
     return `
       <div class="variant-row" data-variant-row data-id="${variant.id || ""}">
-        <input data-v-name placeholder="Название" value="${escapeHtml(variant.name || "")}" maxlength="120">
+        <div class="v-name-wrap">
+          <span class="variant-badge ${badge.cls}" data-v-badge ${hasBadge ? "" : "hidden"}>${escapeHtml(badge.label)}</span>
+          <input data-v-name placeholder="Название" value="${escapeHtml(variant.name || "")}" maxlength="120">
+        </div>
         <input data-v-weight placeholder="Вес" value="${escapeHtml(variant.weight || "")}" maxlength="40">
         <input data-v-price type="number" min="0" step="0.01" placeholder="Цена, ₽" value="${price}">
         <label class="v-avail" title="Доступен"><input type="checkbox" data-v-available ${variant.available === false ? "" : "checked"}></label>
         <button class="icon-btn" type="button" data-v-remove title="Удалить вариант">×</button>
       </div>`;
+  }
+
+  function updateVariantBadge(row) {
+    const badgeEl = row.querySelector("[data-v-badge]");
+    if (!badgeEl) return;
+    const name = row.querySelector("[data-v-name]").value;
+    const weight = row.querySelector("[data-v-weight]").value;
+    if (!name.trim() && !weight.trim()) {
+      badgeEl.hidden = true;
+      return;
+    }
+    const badge = variantBadge({ name, weight });
+    badgeEl.className = `variant-badge ${badge.cls}`;
+    badgeEl.textContent = badge.label;
+    badgeEl.hidden = false;
   }
 
   function addVariantRow(variant) {
@@ -693,7 +756,7 @@
     }
     body.innerHTML = state.orders.map((order) => `
       <tr data-order="${order.id}">
-        <td><span class="cell-title">${escapeHtml(order.public_code)}</span></td>
+        <td><span class="cell-title">${escapeHtml(order.public_code)}</span>${sourceBadge(order.source)}</td>
         <td>${formatDate(order.created_at)}</td>
         <td>${escapeHtml(order.customer_name)}<span class="cell-sub">${escapeHtml(order.phone)}</span></td>
         <td>${order.fulfillment === "pickup" ? "Самовывоз" : "Доставка"}</td>
@@ -734,6 +797,7 @@
               ${order.address ? `<dt>Адрес</dt><dd>${escapeHtml(order.address)}</dd>` : ""}
               ${order.comment ? `<dt>Комментарий</dt><dd>${escapeHtml(order.comment)}</dd>` : ""}
               <dt>Оплата</dt><dd>${payment} · ${PAYMENTS[order.payment_status] || order.payment_status}</dd>
+              <dt>Источник</dt><dd>${sourceBadge(order.source)}</dd>
               <dt>Создан</dt><dd>${formatDate(order.created_at)}</dd>
             </dl>
           </div>
@@ -860,11 +924,14 @@
             <span class="cell-sub">${escapeHtml(product.category || "Меню")}</span>
           </div>
           <div class="builder-variants">
-            ${variants.length ? variants.map((variant) => `
+            ${variants.length ? variants.map((variant) => {
+              const display = variantDisplay(variant);
+              return `
               <button class="builder-variant" type="button" data-builder-add="${product.id}" data-variant="${variant.id}">
-                <span>${escapeHtml(variant.name)}${variant.weight ? ` · ${escapeHtml(variant.weight)}` : ""}</span>
+                <span class="builder-variant-top">${variantBadgeSpan(display.badge)}${display.title ? `<span class="builder-variant-title">${escapeHtml(display.title)}</span>` : ""}</span>
                 <strong>${money(variant.price)}</strong>
-              </button>`).join("") : `<span class="hint">нет в наличии</span>`}
+              </button>`;
+            }).join("") : `<span class="hint">нет в наличии</span>`}
           </div>
         </div>`;
     }).join("");
@@ -903,11 +970,13 @@
       container.innerHTML = `<p class="table-empty">Добавьте блюда из меню</p>`;
       return;
     }
-    container.innerHTML = draft.map((line, index) => `
+    container.innerHTML = draft.map((line, index) => {
+      const display = variantDisplay({ name: line.variant_name });
+      return `
       <div class="draft-row">
         <div class="draft-info">
           <span class="cell-title">${escapeHtml(line.product_name)}</span>
-          <span class="cell-sub">${escapeHtml(line.variant_name)} · ${money(line.price)}</span>
+          <span class="cell-sub draft-variant">${variantBadgeSpan(display.badge)}${display.title ? `<span>${escapeHtml(display.title)}</span>` : ""}<span class="draft-variant-price">${money(line.price)}</span></span>
         </div>
         <div class="draft-qty">
           <button type="button" data-draft-dec="${index}" aria-label="Уменьшить">−</button>
@@ -916,7 +985,8 @@
         </div>
         <strong class="draft-sum">${money(line.price * line.quantity)}</strong>
         <button class="draft-remove" type="button" data-draft-remove="${index}" aria-label="Удалить позицию">×</button>
-      </div>`).join("");
+      </div>`;
+    }).join("");
   }
 
   function toggleAddressRow() {
@@ -1202,6 +1272,10 @@
       if (edit) { openProductEditor(edit.dataset.productEdit); return; }
       const remove = event.target.closest("[data-product-delete]");
       if (remove) deleteProduct(remove.dataset.productDelete);
+    });
+    $("#variantRows").addEventListener("input", (event) => {
+      const row = event.target.closest("[data-variant-row]");
+      if (row) updateVariantBadge(row);
     });
     $("#variantRows").addEventListener("click", (event) => {
       const remove = event.target.closest("[data-v-remove]");

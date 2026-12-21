@@ -62,10 +62,13 @@ func (a *App) loadCart(ctx context.Context, cartID int64) (Cart, error) {
 	rows, err := a.db.QueryContext(ctx, `
 		SELECT ci.id, ci.quantity, ci.preparation,
 		       v.id, v.name, v.price, v.available,
-		       p.id, p.name, p.image_url, p.available
+		       p.id, p.name, p.image_url, p.available,
+		       COALESCE(c.active, 0), COALESCE(pc.active, 1)
 		FROM cart_items ci
 		JOIN product_variants v ON v.id = ci.variant_id
 		JOIN products p ON p.id = v.product_id
+		LEFT JOIN categories c ON c.id = p.category_id
+		LEFT JOIN categories pc ON pc.id = c.parent_id
 		WHERE ci.cart_id = ?
 		ORDER BY ci.id`, cartID)
 	if err != nil {
@@ -74,13 +77,14 @@ func (a *App) loadCart(ctx context.Context, cartID int64) (Cart, error) {
 	defer rows.Close()
 	for rows.Next() {
 		var item CartItem
-		var variantAvail, productAvail int
+		var variantAvail, productAvail, categoryActive, parentActive int
 		if err := rows.Scan(&item.ID, &item.Quantity, &item.Preparation,
 			&item.VariantID, &item.VariantName, &item.UnitPrice, &variantAvail,
-			&item.ProductID, &item.ProductName, &item.ImageURL, &productAvail); err != nil {
+			&item.ProductID, &item.ProductName, &item.ImageURL, &productAvail,
+			&categoryActive, &parentActive); err != nil {
 			return cart, err
 		}
-		item.Available = variantAvail == 1 && productAvail == 1
+		item.Available = variantAvail == 1 && productAvail == 1 && categoryActive == 1 && parentActive == 1
 		item.LineTotal = item.UnitPrice * int64(item.Quantity)
 		if item.Available {
 			cart.Total += item.LineTotal
@@ -128,15 +132,18 @@ func (a *App) handleGetCart(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) availableVariant(ctx context.Context, variantID int64) (productID int64, prepOptions map[string]bool, err error) {
-	var pAvailable, vAvailable int
+	var pAvailable, vAvailable, categoryActive, parentActive int
 	err = a.db.QueryRowContext(ctx, `
-		SELECT v.product_id, v.available, p.available
-		FROM product_variants v JOIN products p ON p.id=v.product_id
-		WHERE v.id=?`, variantID).Scan(&productID, &vAvailable, &pAvailable)
+		SELECT v.product_id, v.available, p.available, COALESCE(c.active, 0), COALESCE(pc.active, 1)
+		FROM product_variants v
+		JOIN products p ON p.id=v.product_id
+		LEFT JOIN categories c ON c.id=p.category_id
+		LEFT JOIN categories pc ON pc.id=c.parent_id
+		WHERE v.id=?`, variantID).Scan(&productID, &vAvailable, &pAvailable, &categoryActive, &parentActive)
 	if err != nil {
 		return 0, nil, err
 	}
-	if vAvailable != 1 || pAvailable != 1 {
+	if vAvailable != 1 || pAvailable != 1 || categoryActive != 1 || parentActive != 1 {
 		return 0, nil, errors.New("товар недоступен")
 	}
 	prepOptions = map[string]bool{}

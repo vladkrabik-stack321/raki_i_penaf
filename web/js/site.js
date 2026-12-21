@@ -6,6 +6,8 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
   const CART_KEY = "raki_cart_token_v1";
+  const CHECKOUT_KEY = "raki_checkout_v1";
+  const CART_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8L6 7Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 7V5.8A3 3 0 0 1 12 3a3 3 0 0 1 3 2.8V7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`;
 
   const state = {
     settings: null,
@@ -21,6 +23,7 @@
     selectedPrep: "",
     qty: 1,
     toastTimer: null,
+    checkout: { submitting: false, success: null },
   };
 
   /* ---------- utilities ---------- */
@@ -54,6 +57,66 @@
     } catch { /* private mode */ }
   }
   function loadToken() { return readStorage(CART_KEY) || ""; }
+
+  /* ---------- variants ---------- */
+
+  // Size tokens are shown as coloured badges wherever variants appear.
+  function sizeToken(name) {
+    const match = String(name || "").match(/\b(XXXL|XXL|XL|L|M)\b/);
+    return match ? match[1] : "";
+  }
+
+  function variantBadge(variant) {
+    const size = sizeToken(variant && variant.name);
+    if (size) return { label: size, cls: "size-" + size.toLowerCase(), isSize: true };
+    const weight = String((variant && variant.weight) || "").trim();
+    const name = String((variant && variant.name) || "").trim();
+    const label = weight || name || "Порция";
+    const lower = label.toLowerCase();
+    let cls = "unit-portion";
+    if (/кг|гр|(^|[^а-яё])г($|[^а-яё])/i.test(lower)) cls = "unit-weight";
+    else if (/мл|литр|(^|[^а-яё])л($|[^а-яё])/i.test(lower)) cls = "unit-volume";
+    return { label, cls, isSize: false };
+  }
+
+  function variantBadgeSpan(badge) {
+    return `<span class="variant-badge ${badge.cls}">${escapeHtml(badge.label)}</span>`;
+  }
+
+  function variantBadgeHTML(variant) {
+    return variantBadgeSpan(variantBadge(variant));
+  }
+
+  // Splits a variant into a coloured badge (size or unit) and the rest of the label.
+  function variantDisplay(variant) {
+    const name = String((variant && variant.name) || "").trim();
+    const weight = String((variant && variant.weight) || "").trim();
+    const badge = variantBadge(variant);
+    if (!badge.isSize) {
+      return { badge, title: name.toLowerCase() === badge.label.toLowerCase() ? "" : name };
+    }
+    let rest = name.replace(badge.label, "").replace(/^[\s—–\-·|]+/, "").trim();
+    rest = rest.replace(/^\(([^)]*)\)\s*(?:[—–·\-]\s*)?/, "$1 · ");
+    rest = rest.replace(/\s*[—–]\s*/g, " · ").replace(/\s*·\s*/g, " · ").replace(/^\s*·\s*|\s*·\s*$/g, "").trim();
+    if (weight && !rest.toLowerCase().includes(weight.toLowerCase())) {
+      rest = rest ? `${rest} · ${weight}` : weight;
+    }
+    return { badge, title: rest };
+  }
+
+  function priceBadgeParts(product) {
+    const variants = availableVariants(product);
+    let value = product.price_display || money(product.price_min);
+    let caption = "за порцию";
+    if (variants.length > 1) {
+      caption = "цена от";
+      value = value.replace(/^от\s+/i, "");
+    } else if (variants.length === 1) {
+      const weight = String(variants[0].weight || "").trim();
+      if (weight) caption = `за ${weight}`;
+    }
+    return { value, caption };
+  }
 
   async function api(path, options = {}) {
     const opts = { method: options.method || "GET", headers: { Accept: "application/json" }, cache: "no-store" };
@@ -149,8 +212,8 @@
     if (topPhone) topPhone.textContent = phoneText;
     const headerPhone = $("#headerPhone strong");
     if (headerPhone) headerPhone.textContent = phoneText;
-    const cartPhone = $("#cartPhone");
-    if (cartPhone) cartPhone.textContent = phoneText;
+    const checkoutHours = $("#checkoutHours");
+    if (checkoutHours) checkoutHours.textContent = hoursText;
 
     $("#contactEmail").textContent = emailText;
     $("#contactEmail").setAttribute("href", "mailto:" + emailText);
@@ -163,8 +226,6 @@
     if (topbarHours) topbarHours.textContent = hoursText;
     const aboutHours = $("#aboutHours");
     if (aboutHours) aboutHours.textContent = hoursText;
-    const cartCallNote = $("#cartCallNote");
-    if (cartCallNote) cartCallNote.textContent = hoursText;
     const shortHours = hoursRange(hoursText);
     const heroHours = $("#heroHours");
     if (heroHours) heroHours.textContent = shortHours;
@@ -243,6 +304,23 @@
     ].join("");
   }
 
+  function cartCtaHTML(product, extraClass = "") {
+    const canBuy = availableVariants(product).length > 0;
+    const options = hasOptions(product);
+    const label = canBuy ? (options ? "Выбрать" : "В корзину") : "Нет в наличии";
+    return `<button class="cart-cta${extraClass ? " " + extraClass : ""}" type="button" data-quick-add="${product.id}"
+      ${canBuy ? "" : "disabled"} aria-label="${options ? "Выбрать" : "Добавить"} «${escapeHtml(product.name)}» в корзину">
+      ${CART_ICON}<span>${label}</span>
+    </button>`;
+  }
+
+  function priceBadgeHTML(product, extraClass = "") {
+    const { value, caption } = priceBadgeParts(product);
+    return `<div class="price-badge${extraClass ? " " + extraClass : ""}">
+      <span class="price-badge-value">${escapeHtml(value)}</span><small>${caption}</small>
+    </div>`;
+  }
+
   function renderFeatured() {
     const grid = $("#featuredGrid");
     const featured = state.products.filter((p) => p.featured).slice(0, 4);
@@ -254,7 +332,9 @@
       return `
         <article class="featured-card">
           <div class="featured-media">
-            ${media}
+            <button class="featured-media-btn" type="button" data-product="${product.id}" aria-label="Открыть «${escapeHtml(product.name)}»">
+              ${media}
+            </button>
             ${product.badge ? `<span class="featured-badge">${escapeHtml(product.badge)}</span>` : ""}
           </div>
           <div class="featured-body">
@@ -262,8 +342,8 @@
             <h3 class="featured-name"><button type="button" data-product="${product.id}">${escapeHtml(product.name)}</button></h3>
             <p class="featured-desc">${escapeHtml(product.description || "")}</p>
             <div class="featured-foot">
-              <div class="featured-price">${escapeHtml(product.price_display || money(product.price_min))}<small>${product.variants.length > 1 ? "цена от" : "за порцию"}</small></div>
-              <button class="featured-add" type="button" data-quick-add="${product.id}" aria-label="Добавить «${escapeHtml(product.name)}» в корзину">+</button>
+              ${priceBadgeHTML(product, "price-badge-lg")}
+              ${cartCtaHTML(product, "cart-cta-lg")}
             </div>
           </div>
         </article>`;
@@ -346,17 +426,23 @@
   function dishHTML(product) {
     const variants = availableVariants(product);
     const canBuy = variants.length > 0;
+    const media = product.image_url
+      ? `<img src="${escapeHtml(product.image_url)}" alt="${escapeHtml(product.name)}" loading="lazy" width="400" height="300">`
+      : `<span class="dish-placeholder"><img src="/img/logo-icon-light.svg" alt="" width="44" height="45"></span>`;
     return `
-      <article class="dish">
-        <div class="dish-main">
+      <article class="dish${canBuy ? "" : " is-unavailable"}">
+        <button class="dish-media" type="button" data-product="${product.id}" aria-label="Открыть «${escapeHtml(product.name)}»">
+          ${media}
+          ${product.badge ? `<span class="dish-badge">${escapeHtml(product.badge)}</span>` : ""}
+        </button>
+        <div class="dish-body">
           <div class="dish-name"><button type="button" data-product="${product.id}">${escapeHtml(product.name)}</button></div>
           ${product.description ? `<p class="dish-desc">${escapeHtml(product.description)}</p>` : ""}
           <p class="dish-weight">${escapeHtml(weightLabel(product))}</p>
-        </div>
-        <div class="dish-side">
-          <div class="dish-price">${escapeHtml(product.price_display || money(product.price_min))}</div>
-          <button class="dish-add" type="button" data-quick-add="${product.id}"
-            ${canBuy ? "" : "disabled"} aria-label="Добавить «${escapeHtml(product.name)}» в корзину">+</button>
+          <div class="dish-foot">
+            ${priceBadgeHTML(product)}
+            ${cartCtaHTML(product)}
+          </div>
         </div>
       </article>`;
   }
@@ -390,6 +476,7 @@
     state.cart.items = Array.isArray(cart.items) ? cart.items : [];
     state.cart.total = Number(cart.total) || 0;
     state.cart.count = Number(cart.count) || 0;
+    if (state.cart.items.length && state.checkout.success) state.checkout.success = null;
     writeStorage(CART_KEY, state.cart.token);
     renderCart();
   }
@@ -399,6 +486,87 @@
       <img src="/img/logo-icon-red.svg" alt="" width="52" height="53" aria-hidden="true">
       <p>Пока пусто. Добавьте раков или морепродукты из меню — сумму посчитаем сразу.</p>
       <button class="btn btn-primary" type="button" data-cart-action="menu">В меню</button>
+    </div>`;
+  }
+
+  function setCheckoutError(message, kind = "") {
+    const errorEl = $("#checkoutError");
+    if (!errorEl) return;
+    if (!message) {
+      errorEl.hidden = true;
+      errorEl.textContent = "";
+      delete errorEl.dataset.kind;
+      return;
+    }
+    errorEl.textContent = message;
+    errorEl.dataset.kind = kind;
+    errorEl.hidden = false;
+  }
+
+  function toggleCheckoutAddress() {
+    const select = $("#coFulfillment");
+    const field = $("#coAddressField");
+    const input = $("#coAddress");
+    if (!select || !field || !input) return;
+    const pickup = select.value === "pickup";
+    field.hidden = pickup;
+    input.required = !pickup;
+  }
+
+  function loadCheckoutDraft() {
+    try {
+      const parsed = JSON.parse(readStorage(CHECKOUT_KEY) || "{}");
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch { return {}; }
+  }
+
+  function prefillCheckoutForm() {
+    const draft = loadCheckoutDraft();
+    const phone = $("#coPhone");
+    const name = $("#coName");
+    const address = $("#coAddress");
+    const fulfillment = $("#coFulfillment");
+    if (phone && draft.phone) phone.value = draft.phone;
+    if (name && draft.name) name.value = draft.name;
+    if (address && draft.address) address.value = draft.address;
+    if (fulfillment && draft.fulfillment === "pickup") fulfillment.value = "pickup";
+    toggleCheckoutAddress();
+  }
+
+  function saveCheckoutDraft() {
+    const phone = $("#coPhone");
+    if (!phone) return;
+    writeStorage(CHECKOUT_KEY, JSON.stringify({
+      phone: phone.value.trim(),
+      name: $("#coName").value.trim(),
+      address: $("#coAddress").value.trim(),
+      fulfillment: $("#coFulfillment").value === "pickup" ? "pickup" : "delivery",
+    }));
+  }
+
+  function updateCheckoutState() {
+    const button = $("#checkoutSubmit");
+    if (!button) return;
+    const hasUnavailable = (state.cart.items || []).some((item) => item.available === false);
+    button.disabled = hasUnavailable || state.checkout.submitting;
+    button.textContent = state.checkout.submitting ? "Оформляем…" : "Оформить заказ";
+    const errorEl = $("#checkoutError");
+    if (errorEl && errorEl.dataset.kind === "unavailable") {
+      if (hasUnavailable) setCheckoutError("В корзине есть недоступные позиции — удалите их, чтобы оформить заказ.", "unavailable");
+      else setCheckoutError("");
+    }
+  }
+
+  function checkoutSuccessHTML() {
+    const success = state.checkout.success;
+    return `<div class="checkout-success">
+      <div class="checkout-success-mark" aria-hidden="true">✓</div>
+      <p class="eyebrow">Заказ оформлен</p>
+      <h3>Спасибо! Заказ принят</h3>
+      <p class="checkout-success-code">Номер заказа <strong>${escapeHtml(success.code)}</strong></p>
+      <p class="checkout-success-total">${money(success.total)}</p>
+      <p class="checkout-success-note">Менеджер свяжется с вами по телефону, чтобы подтвердить состав, адрес и время. Оплата при получении.</p>
+      <button class="btn btn-primary btn-wide" type="button" data-checkout-done>Продолжить покупки</button>
     </div>`;
   }
 
@@ -417,16 +585,30 @@
     const body = $("#cartBody");
     const foot = $("#cartFoot");
     const summary = $("#cartSummary");
+
+    if (state.checkout.success) {
+      body.innerHTML = checkoutSuccessHTML();
+      summary.hidden = true;
+      foot.hidden = true;
+      foot.classList.remove("is-empty");
+      return;
+    }
+
     if (!items.length) {
       body.innerHTML = emptyCartHTML();
       summary.hidden = true;
-      foot.classList.add("is-empty");
-      foot.hidden = false;
+      foot.hidden = true;
+      foot.classList.remove("is-empty");
       return;
     }
 
     body.innerHTML = items.map((item) => {
-      const meta = [item.variant_name, item.preparation].filter(Boolean);
+      const meta = [];
+      if (item.variant_name) {
+        const display = variantDisplay({ name: item.variant_name });
+        meta.push(`<span class="cart-variant">${variantBadgeSpan(display.badge)}${display.title ? `<span>${escapeHtml(display.title)}</span>` : ""}</span>`);
+      }
+      if (item.preparation) meta.push(`<span>${escapeHtml(item.preparation)}</span>`);
       const thumb = item.image_url
         ? `<img src="${escapeHtml(item.image_url)}" alt="" loading="lazy">`
         : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8L6 7Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V5.8A3 3 0 0 1 12 3a3 3 0 0 1 3 2.8V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
@@ -435,7 +617,7 @@
           <div class="cart-thumb">${thumb}</div>
           <div class="cart-item-main">
             <p class="cart-item-name">${escapeHtml(item.product_name)}</p>
-            ${meta.length ? `<p class="cart-item-meta">${meta.map((part) => `<span>${escapeHtml(part)}</span>`).join("")}</p>` : ""}
+            ${meta.length ? `<p class="cart-item-meta">${meta.join("")}</p>` : ""}
             ${item.available === false ? `<p class="cart-unavailable">Недоступно — удалите позицию</p>` : ""}
             <div class="cart-item-bottom">
               <div class="mini-qty">
@@ -451,9 +633,74 @@
     }).join("");
 
     summary.hidden = false;
-    foot.classList.remove("is-empty");
     foot.hidden = false;
+    foot.classList.remove("is-empty");
     $("#cartTotal").textContent = money(state.cart.total);
+    updateCheckoutState();
+  }
+
+  async function handleCheckoutSubmit(event) {
+    event.preventDefault();
+    if (state.checkout.submitting) return;
+    if (!state.cart.items.length) {
+      setCheckoutError("Корзина пуста — добавьте блюда из меню.");
+      return;
+    }
+    if (state.cart.items.some((item) => item.available === false)) {
+      setCheckoutError("В корзине есть недоступные позиции — удалите их, чтобы оформить заказ.", "unavailable");
+      return;
+    }
+    const phone = $("#coPhone").value.trim();
+    const name = $("#coName").value.trim();
+    const fulfillment = $("#coFulfillment").value === "pickup" ? "pickup" : "delivery";
+    const address = $("#coAddress").value.trim();
+    const comment = $("#coComment").value.trim();
+
+    if ((phone.match(/\d/g) || []).length < 10) {
+      setCheckoutError("Укажите корректный телефон — менеджер перезвонит для подтверждения заказа.");
+      $("#coPhone").focus();
+      return;
+    }
+    if (fulfillment === "delivery" && !address) {
+      setCheckoutError("Укажите адрес доставки.");
+      $("#coAddress").focus();
+      return;
+    }
+
+    setCheckoutError("");
+    state.checkout.submitting = true;
+    updateCheckoutState();
+    try {
+      const result = await api("/api/v1/orders", {
+        method: "POST",
+        body: {
+          customer_name: name,
+          phone,
+          fulfillment,
+          address: fulfillment === "delivery" ? address : "",
+          comment,
+          payment_method: "on_delivery",
+        },
+      });
+      writeStorage(CHECKOUT_KEY, JSON.stringify({ phone, name, address, fulfillment }));
+      state.checkout.submitting = false;
+      state.checkout.success = { code: result.public_code, total: result.total };
+      state.cart.items = [];
+      state.cart.total = 0;
+      state.cart.count = 0;
+      $("#coComment").value = "";
+      renderCart();
+      $("#cartBody").scrollTop = 0;
+      toast("Заказ оформлен");
+      const doneButton = $("[data-checkout-done]");
+      if (doneButton) setTimeout(() => doneButton.focus(), 80);
+    } catch (error) {
+      state.checkout.submitting = false;
+      updateCheckoutState();
+      setCheckoutError(error.message);
+      toast(error.message);
+      loadCart();
+    }
   }
 
   function findCartItem(id) {
@@ -531,11 +778,13 @@
     const media = $("#productModalMedia");
     const image = $("#productModalImage");
     if (product.image_url) {
+      media.hidden = false;
       media.classList.remove("placeholder");
       image.hidden = false;
       image.src = product.image_url;
       image.alt = product.name;
     } else {
+      media.hidden = false;
       media.classList.add("placeholder");
       image.hidden = true;
       image.removeAttribute("src");
@@ -550,12 +799,21 @@
     const sellable = availableVariants(product);
     state.selectedVariantId = sellable[0]?.id ?? variants[0]?.id ?? null;
 
-    $("#variantList").innerHTML = variants.map((variant) => `
+    $("#variantList").innerHTML = variants.map((variant) => {
+      const display = variantDisplay(variant);
+      return `
       <label class="variant-option">
         <input type="radio" name="variantChoice" value="${variant.id}"
           ${variant.id === state.selectedVariantId ? "checked" : ""} ${variant.available === false ? "disabled" : ""}>
-        <span><strong>${escapeHtml(variant.name)}</strong><small>${money(variant.price)}</small></span>
-      </label>`).join("");
+        <span class="variant-option-card">
+          <span class="variant-option-head">
+            ${variantBadgeSpan(display.badge)}
+            ${display.title ? `<strong class="variant-option-name">${escapeHtml(display.title)}</strong>` : ""}
+          </span>
+          <small class="variant-option-price">${money(variant.price)}</small>
+        </span>
+      </label>`;
+    }).join("");
 
     const preparations = product.preparation_options || [];
     state.selectedPrep = preparations[0] || "";
@@ -679,6 +937,14 @@
     $("#cartOverlay").addEventListener("click", () => closeCart());
 
     $("#cartBody").addEventListener("click", (event) => {
+      if (event.target.closest("[data-checkout-done]")) {
+        state.checkout.success = null;
+        renderCart();
+        closeCart();
+        const menu = $("#menu");
+        if (menu) menu.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
       const button = event.target.closest("[data-cart-action]");
       if (!button) return;
       const action = button.dataset.cartAction;
@@ -693,6 +959,21 @@
         mutateCart(`/api/v1/cart/items/${item.id}`, "DELETE");
       }
     });
+
+    const checkoutForm = $("#checkoutForm");
+    if (checkoutForm) {
+      checkoutForm.addEventListener("submit", handleCheckoutSubmit);
+      checkoutForm.addEventListener("input", (event) => {
+        if (event.target.id === "coFulfillment") toggleCheckoutAddress();
+        const errorEl = $("#checkoutError");
+        if (errorEl && errorEl.dataset.kind !== "unavailable") setCheckoutError("");
+        saveCheckoutDraft();
+      });
+      checkoutForm.addEventListener("change", (event) => {
+        if (event.target.id === "coFulfillment") toggleCheckoutAddress();
+        saveCheckoutDraft();
+      });
+    }
 
     document.addEventListener("click", (event) => {
       const openCartButton = event.target.closest("[data-open-cart]");
@@ -736,6 +1017,7 @@
 
   async function init() {
     bindEvents();
+    prefillCheckoutForm();
     loadCart();
     try {
       const settings = await api("/api/v1/site");

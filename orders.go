@@ -65,8 +65,11 @@ func (a *App) buildLinesFromInput(ctx context.Context, items []OrderItemInput) (
 		var variantAvail, productAvail int
 		err := a.db.QueryRowContext(ctx, `
 			SELECT p.id, p.name, p.image_url, v.id, v.name, v.price, v.available, p.available
-			FROM product_variants v JOIN products p ON p.id=v.product_id
-			WHERE v.id=?`, item.VariantID).Scan(&productID, &productName, &image, &variantID, &variantName, &price, &variantAvail, &productAvail)
+			FROM product_variants v
+			JOIN products p ON p.id=v.product_id
+			LEFT JOIN categories c ON c.id=p.category_id
+			LEFT JOIN categories pc ON pc.id=c.parent_id
+			WHERE v.id=? AND c.active=1 AND (pc.id IS NULL OR pc.active=1)`, item.VariantID).Scan(&productID, &productName, &image, &variantID, &variantName, &price, &variantAvail, &productAvail)
 		if err != nil {
 			return nil, fmt.Errorf("позиция меню не найдена")
 		}
@@ -94,12 +97,15 @@ func (a *App) buildLinesFromInput(ctx context.Context, items []OrderItemInput) (
 	return lines, nil
 }
 
-func (a *App) createOrder(ctx context.Context, in CreateOrderInput, lines []OrderLine, cartID int64, changedBy string) (int64, string, int64, error) {
+func (a *App) createOrder(ctx context.Context, in CreateOrderInput, lines []OrderLine, cartID int64, changedBy, source string) (int64, string, int64, error) {
 	if err := validateCustomer(&in); err != nil {
 		return 0, "", 0, err
 	}
 	if len(lines) == 0 {
 		return 0, "", 0, errors.New("заказ пуст")
+	}
+	if source != OrderSourceWebsite {
+		source = OrderSourceAdmin
 	}
 	var total int64
 	for _, l := range lines {
@@ -118,9 +124,9 @@ func (a *App) createOrder(ctx context.Context, in CreateOrderInput, lines []Orde
 		if err != nil {
 			return 0, "", 0, err
 		}
-		res, e := tx.ExecContext(ctx, `INSERT INTO orders(public_code,customer_name,phone,fulfillment,address,comment,payment_method,payment_status,status,total)
-			VALUES(?,?,?,?,?,?,?,'unpaid',?,?)`,
-			code, in.CustomerName, in.Phone, in.Fulfillment, in.Address, in.Comment, in.PaymentMethod, StatusPendingConfirmation, total)
+		res, e := tx.ExecContext(ctx, `INSERT INTO orders(public_code,customer_name,phone,fulfillment,address,comment,payment_method,payment_status,status,total,source)
+			VALUES(?,?,?,?,?,?,?,'unpaid',?,?,?)`,
+			code, in.CustomerName, in.Phone, in.Fulfillment, in.Address, in.Comment, in.PaymentMethod, StatusPendingConfirmation, total, source)
 		if e == nil {
 			orderID, _ = res.LastInsertId()
 			break
@@ -163,13 +169,16 @@ func scanOrder(row interface{ Scan(...any) error }) (Order, error) {
 	var o Order
 	err := row.Scan(&o.ID, &o.PublicCode, &o.CustomerName, &o.Phone, &o.Fulfillment,
 		&o.Address, &o.Comment, &o.PaymentMethod, &o.PaymentStatus, &o.Status,
-		&o.Total, &o.CreatedAt, &o.UpdatedAt)
+		&o.Total, &o.Source, &o.CreatedAt, &o.UpdatedAt)
+	if o.Source == "" {
+		o.Source = OrderSourceAdmin
+	}
 	o.Items = []OrderLine{}
 	return o, err
 }
 
 const orderSelect = `SELECT id, public_code, customer_name, phone, fulfillment, address, comment,
-	payment_method, payment_status, status, total, created_at, updated_at FROM orders`
+	payment_method, payment_status, status, total, COALESCE(source,'admin'), created_at, updated_at FROM orders`
 
 func (a *App) loadOrderItems(ctx context.Context, orderID int64) ([]OrderLine, error) {
 	rows, err := a.db.QueryContext(ctx, `SELECT product_id, variant_id, product_name, variant_name, preparation, quantity, unit_price, line_total
@@ -274,12 +283,74 @@ func (a *App) handleAdminCreateOrder(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	user, _ := currentUser(r)
-	id, code, total, err := a.createOrder(r.Context(), in, lines, 0, user.Username)
+	id, code, total, err := a.createOrder(r.Context(), in, lines, 0, user.Username, OrderSourceAdmin)
 	if err != nil {
 		fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
 	writeJSON(w, http.StatusCreated, map[string]any{"id": id, "public_code": code, "total": total})
+}
+
+// handlePublicCreateOrder turns the server-side cart into an order that lands
+// in the admin panel. Prices and availability are resolved from the database,
+// never from the client payload.
+func (a *App) handlePublicCreateOrder(w http.ResponseWriter, r *http.Request) {
+	var in CreateOrderInput
+	if !decodeJSON(w, r, &in) {
+		return
+	}
+	ctx := r.Context()
+	cartID, err := a.findCart(ctx, cartTokenFromRequest(r))
+	if err != nil {
+		fail(w, http.StatusBadRequest, "корзина пуста")
+		return
+	}
+	rows, err := a.db.QueryContext(ctx, `SELECT variant_id, quantity, preparation FROM cart_items WHERE cart_id=? ORDER BY id`, cartID)
+	if err != nil {
+		fail(w, http.StatusInternalServerError, "не удалось загрузить корзину")
+		return
+	}
+	items := make([]OrderItemInput, 0, 8)
+	for rows.Next() {
+		var item OrderItemInput
+		if err := rows.Scan(&item.VariantID, &item.Quantity, &item.Preparation); err != nil {
+			rows.Close()
+			fail(w, http.StatusInternalServerError, "не удалось загрузить корзину")
+			return
+		}
+		items = append(items, item)
+	}
+	if err := rows.Err(); err != nil {
+		rows.Close()
+		fail(w, http.StatusInternalServerError, "не удалось загрузить корзину")
+		return
+	}
+	rows.Close()
+	if len(items) == 0 {
+		fail(w, http.StatusBadRequest, "корзина пуста")
+		return
+	}
+	lines, err := a.buildLinesFromInput(ctx, items)
+	if err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	if len([]rune(strings.TrimSpace(in.CustomerName))) < 2 {
+		in.CustomerName = "Клиент сайта"
+	}
+	if strings.TrimSpace(in.PaymentMethod) == "" {
+		in.PaymentMethod = "on_delivery"
+	}
+	_, code, total, err := a.createOrder(ctx, in, lines, cartID, "website", OrderSourceWebsite)
+	if err != nil {
+		fail(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusCreated, map[string]any{
+		"public_code": code,
+		"total":       total,
+		"status":      StatusPendingConfirmation,
+	})
 }
 
 func (a *App) handleUpdateOrderStatus(w http.ResponseWriter, r *http.Request) {

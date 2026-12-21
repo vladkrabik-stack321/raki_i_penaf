@@ -155,6 +155,7 @@ func (a *App) routes() *http.ServeMux {
 	mux.HandleFunc("POST /api/v1/cart/items", a.handleAddCartItem)
 	mux.HandleFunc("PATCH /api/v1/cart/items/{id}", a.handleUpdateCartItem)
 	mux.HandleFunc("DELETE /api/v1/cart/items/{id}", a.handleDeleteCartItem)
+	mux.HandleFunc("POST /api/v1/orders", a.handlePublicCreateOrder)
 
 	// First-run setup
 	mux.HandleFunc("GET /setup", a.handleSetupPage)
