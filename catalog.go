@@ -153,7 +153,8 @@ func loadVariantsFor(ctx context.Context, q dbQuerier, ids []int64) (map[int64][
 	for i, id := range ids {
 		args[i] = id
 	}
-	rows, err := q.QueryContext(ctx, `SELECT id, product_id, name, weight, price, sale_mode, available, sort_order
+	rows, err := q.QueryContext(ctx, `SELECT id, product_id, name, weight, price, sale_mode, available, sort_order,
+		kbju_kcal, kbju_protein, kbju_fat, kbju_carbs
 		FROM product_variants WHERE product_id IN (`+placeholders+`)
 		ORDER BY product_id, sort_order, id`, args...)
 	if err != nil {
@@ -164,10 +165,15 @@ func loadVariantsFor(ctx context.Context, q dbQuerier, ids []int64) (map[int64][
 		var v ProductVariant
 		var pid int64
 		var available int
-		if err := rows.Scan(&v.ID, &pid, &v.Name, &v.Weight, &v.Price, &v.SaleMode, &available, &v.SortOrder); err != nil {
+		var kcal, protein, fat, carbs sql.NullFloat64
+		if err := rows.Scan(&v.ID, &pid, &v.Name, &v.Weight, &v.Price, &v.SaleMode, &available, &v.SortOrder,
+			&kcal, &protein, &fat, &carbs); err != nil {
 			return nil, err
 		}
 		v.Available = available == 1
+		if kcal.Valid && protein.Valid && fat.Valid && carbs.Valid {
+			v.KBJU = &Nutrition{Calories: kcal.Float64, Protein: protein.Float64, Fat: fat.Float64, Carbs: carbs.Float64}
+		}
 		out[pid] = append(out[pid], v)
 	}
 	return out, rows.Err()
@@ -488,8 +494,18 @@ func validateProductInput(in *ProductInput) error {
 		if v.Price < 0 {
 			return errors.New("цена не может быть отрицательной")
 		}
+		if v.KBJU != nil && (v.KBJU.Calories < 0 || v.KBJU.Protein < 0 || v.KBJU.Fat < 0 || v.KBJU.Carbs < 0) {
+			return errors.New("значения КБЖУ не могут быть отрицательными")
+		}
 	}
 	return nil
+}
+
+func nutritionValues(k *Nutrition) (kcal, protein, fat, carbs any) {
+	if k == nil {
+		return nil, nil, nil, nil
+	}
+	return k.Calories, k.Protein, k.Fat, k.Carbs
 }
 
 func (a *App) saveProductVariants(ctx context.Context, tx *sql.Tx, productID int64, variants []ProductVariantInput) (min, max int64, err error) {
@@ -499,9 +515,12 @@ func (a *App) saveProductVariants(ctx context.Context, tx *sql.Tx, productID int
 		if v.Available != nil {
 			available = *v.Available
 		}
+		kcal, protein, fat, carbs := nutritionValues(v.KBJU)
 		if v.ID > 0 {
-			res, e := tx.ExecContext(ctx, `UPDATE product_variants SET name=?, weight=?, price=?, sale_mode=?, available=?, sort_order=?
-				WHERE id=? AND product_id=?`, v.Name, strings.TrimSpace(v.Weight), v.Price, v.SaleMode, boolToInt(available), i, v.ID, productID)
+			res, e := tx.ExecContext(ctx, `UPDATE product_variants SET name=?, weight=?, price=?, sale_mode=?, available=?, sort_order=?,
+				kbju_kcal=?, kbju_protein=?, kbju_fat=?, kbju_carbs=?
+				WHERE id=? AND product_id=?`, v.Name, strings.TrimSpace(v.Weight), v.Price, v.SaleMode, boolToInt(available), i,
+				kcal, protein, fat, carbs, v.ID, productID)
 			if e != nil {
 				return 0, 0, e
 			}
@@ -509,8 +528,9 @@ func (a *App) saveProductVariants(ctx context.Context, tx *sql.Tx, productID int
 				keep = append(keep, v.ID)
 			}
 		} else {
-			res, e := tx.ExecContext(ctx, `INSERT INTO product_variants(product_id,name,weight,price,sale_mode,available,sort_order)
-				VALUES(?,?,?,?,?,?,?)`, productID, v.Name, strings.TrimSpace(v.Weight), v.Price, v.SaleMode, boolToInt(available), i)
+			res, e := tx.ExecContext(ctx, `INSERT INTO product_variants(product_id,name,weight,price,sale_mode,available,sort_order,kbju_kcal,kbju_protein,kbju_fat,kbju_carbs)
+				VALUES(?,?,?,?,?,?,?,?,?,?,?)`, productID, v.Name, strings.TrimSpace(v.Weight), v.Price, v.SaleMode, boolToInt(available), i,
+				kcal, protein, fat, carbs)
 			if e != nil {
 				return 0, 0, e
 			}

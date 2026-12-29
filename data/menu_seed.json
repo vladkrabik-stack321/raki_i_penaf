@@ -168,7 +168,13 @@
         {
           "name": "340 г",
           "weight": "340 г",
-          "price": 1100
+          "price": 1100,
+          "kbju": {
+            "calories": 128.596,
+            "protein": 7.804,
+            "fat": 6.946,
+            "carbs": 8.717
+          }
         }
       ],
       "preparations": []
@@ -185,7 +191,13 @@
         {
           "name": "250 г",
           "weight": "250 г",
-          "price": 1250
+          "price": 1250,
+          "kbju": {
+            "calories": 205.588,
+            "protein": 9.029,
+            "fat": 18.066,
+            "carbs": 1.72
+          }
         }
       ],
       "preparations": []
@@ -202,7 +214,13 @@
         {
           "name": "200 г",
           "weight": "200 г",
-          "price": 1290
+          "price": 1290,
+          "kbju": {
+            "calories": 256.954,
+            "protein": 10.626,
+            "fat": 16.07,
+            "carbs": 17.455
+          }
         }
       ],
       "preparations": []
@@ -219,7 +237,13 @@
         {
           "name": "190 г",
           "weight": "190 г",
-          "price": 1250
+          "price": 1250,
+          "kbju": {
+            "calories": 135.726,
+            "protein": 9.957,
+            "fat": 4.996,
+            "carbs": 12.734
+          }
         }
       ],
       "preparations": []
@@ -236,7 +260,13 @@
         {
           "name": "190 г",
           "weight": "190 г",
-          "price": 1250
+          "price": 1250,
+          "kbju": {
+            "calories": 148.138,
+            "protein": 11.409,
+            "fat": 5.484,
+            "carbs": 13.286
+          }
         }
       ],
       "preparations": []
@@ -253,7 +283,13 @@
         {
           "name": "180 г",
           "weight": "180 г",
-          "price": 550
+          "price": 550,
+          "kbju": {
+            "calories": 46.33,
+            "protein": 0.808,
+            "fat": 2.422,
+            "carbs": 5.326
+          }
         }
       ],
       "preparations": []
@@ -270,7 +306,13 @@
         {
           "name": "180 г",
           "weight": "180 г",
-          "price": 950
+          "price": 950,
+          "kbju": {
+            "calories": 162.164,
+            "protein": 10.67,
+            "fat": 7.248,
+            "carbs": 13.562
+          }
         }
       ],
       "preparations": []
@@ -287,7 +329,13 @@
         {
           "name": "160 г",
           "weight": "160 г",
-          "price": 850
+          "price": 850,
+          "kbju": {
+            "calories": 34.572,
+            "protein": 2.454,
+            "fat": 0.377,
+            "carbs": 5.341
+          }
         }
       ],
       "preparations": []
@@ -304,7 +352,13 @@
         {
           "name": "270 г",
           "weight": "270 г",
-          "price": 1150
+          "price": 1150,
+          "kbju": {
+            "calories": 36.823,
+            "protein": 1.696,
+            "fat": 2.446,
+            "carbs": 2.006
+          }
         }
       ],
       "preparations": []
@@ -321,7 +375,13 @@
         {
           "name": "165 г",
           "weight": "165 г",
-          "price": 950
+          "price": 950,
+          "kbju": {
+            "calories": 99.682,
+            "protein": 5.288,
+            "fat": 4.394,
+            "carbs": 9.747
+          }
         }
       ],
       "preparations": []
@@ -338,7 +398,13 @@
         {
           "name": "245 г",
           "weight": "245 г",
-          "price": 1550
+          "price": 1550,
+          "kbju": {
+            "calories": 86.166,
+            "protein": 4.446,
+            "fat": 6.316,
+            "carbs": 2.883
+          }
         }
       ],
       "preparations": []
@@ -355,7 +421,13 @@
         {
           "name": "225 г",
           "weight": "225 г",
-          "price": 1650
+          "price": 1650,
+          "kbju": {
+            "calories": 56.842,
+            "protein": 2.964,
+            "fat": 1.73,
+            "carbs": 7.353
+          }
         }
       ],
       "preparations": []
@@ -372,7 +444,13 @@
         {
           "name": "290 г",
           "weight": "290 г",
-          "price": 1200
+          "price": 1200,
+          "kbju": {
+            "calories": 146.327,
+            "protein": 8.326,
+            "fat": 8.121,
+            "carbs": 9.983
+          }
         }
       ],
       "preparations": []
@@ -389,7 +467,13 @@
         {
           "name": "240 г",
           "weight": "240 г",
-          "price": 850
+          "price": 850,
+          "kbju": {
+            "calories": 192.763,
+            "protein": 7.378,
+            "fat": 10.087,
+            "carbs": 18.116
+          }
         }
       ],
       "preparations": []
@@ -406,7 +490,13 @@
         {
           "name": "340 г",
           "weight": "340 г",
-          "price": 1450
+          "price": 1450,
+          "kbju": {
+            "calories": 161.92,
+            "protein": 6.476,
+            "fat": 8.788,
+            "carbs": 14.23
+          }
         }
       ],
       "preparations": []
@@ -423,7 +513,13 @@
         {
           "name": "260/40 г",
           "weight": "260/40 г",
-          "price": 950
+          "price": 950,
+          "kbju": {
+            "calories": 160.452,
+            "protein": 6.403,
+            "fat": 5.991,
+            "carbs": 20.229
+          }
         }
       ],
       "preparations": []
@@ -440,7 +536,13 @@
         {
           "name": "260/40 г",
           "weight": "260/40 г",
-          "price": 950
+          "price": 950,
+          "kbju": {
+            "calories": 167.674,
+            "protein": 7.513,
+            "fat": 6.021,
+            "carbs": 20.859
+          }
         }
       ],
       "preparations": []
@@ -457,7 +559,13 @@
         {
           "name": "130/40 г",
           "weight": "130/40 г",
-          "price": 550
+          "price": 550,
+          "kbju": {
+            "calories": 127.606,
+            "protein": 1.976,
+            "fat": 8.756,
+            "carbs": 10.224
+          }
         }
       ],
       "preparations": []
@@ -474,7 +582,13 @@
         {
           "name": "160/40 г",
           "weight": "160/40 г",
-          "price": 290
+          "price": 290,
+          "kbju": {
+            "calories": 128.043,
+            "protein": 2.263,
+            "fat": 5.484,
+            "carbs": 17.409
+          }
         }
       ],
       "preparations": []
@@ -491,7 +605,13 @@
         {
           "name": "360 г",
           "weight": "360 г",
-          "price": 1150
+          "price": 1150,
+          "kbju": {
+            "calories": 183.479,
+            "protein": 6.265,
+            "fat": 11.486,
+            "carbs": 13.76
+          }
         }
       ],
       "preparations": []
@@ -508,7 +628,13 @@
         {
           "name": "340 г",
           "weight": "340 г",
-          "price": 1550
+          "price": 1550,
+          "kbju": {
+            "calories": 236.524,
+            "protein": 7.393,
+            "fat": 15.956,
+            "carbs": 15.836
+          }
         }
       ],
       "preparations": []
@@ -525,7 +651,13 @@
         {
           "name": "280 г",
           "weight": "280 г",
-          "price": 1100
+          "price": 1100,
+          "kbju": {
+            "calories": 139.022,
+            "protein": 5.005,
+            "fat": 9.959,
+            "carbs": 7.342
+          }
         }
       ],
       "preparations": []
@@ -542,7 +674,13 @@
         {
           "name": "265 г",
           "weight": "265 г",
-          "price": 1350
+          "price": 1350,
+          "kbju": {
+            "calories": 131.386,
+            "protein": 8.11,
+            "fat": 8.657,
+            "carbs": 5.259
+          }
         }
       ],
       "preparations": []
@@ -559,12 +697,24 @@
         {
           "name": "0,4 кг",
           "weight": "0,4 кг",
-          "price": 2250
+          "price": 2250,
+          "kbju": {
+            "calories": 45.539,
+            "protein": 6.672,
+            "fat": 1.504,
+            "carbs": 1.33
+          }
         },
         {
           "name": "0,8 кг",
           "weight": "0,8 кг",
-          "price": 4100
+          "price": 4100,
+          "kbju": {
+            "calories": 77.291,
+            "protein": 13.224,
+            "fat": 2.12,
+            "carbs": 1.33
+          }
         }
       ],
       "preparations": []
@@ -581,12 +731,24 @@
         {
           "name": "0,4 кг",
           "weight": "0,4 кг",
-          "price": 2250
+          "price": 2250,
+          "kbju": {
+            "calories": 106.332,
+            "protein": 14.434,
+            "fat": 4.969,
+            "carbs": 0.968
+          }
         },
         {
           "name": "0,8 кг",
           "weight": "0,8 кг",
-          "price": 4100
+          "price": 4100,
+          "kbju": {
+            "calories": 93.825,
+            "protein": 15.337,
+            "fat": 3.378,
+            "carbs": 0.519
+          }
         }
       ],
       "preparations": []
@@ -603,7 +765,13 @@
         {
           "name": "160 г",
           "weight": "160 г",
-          "price": 950
+          "price": 950,
+          "kbju": {
+            "calories": 18.422,
+            "protein": 2.788,
+            "fat": 0.293,
+            "carbs": 1.157
+          }
         }
       ],
       "preparations": []
@@ -620,7 +788,13 @@
         {
           "name": "160 г",
           "weight": "160 г",
-          "price": 950
+          "price": 950,
+          "kbju": {
+            "calories": 16.01,
+            "protein": 2.757,
+            "fat": 0.417,
+            "carbs": 0.308
+          }
         }
       ],
       "preparations": []
@@ -637,7 +811,13 @@
         {
           "name": "160 г",
           "weight": "160 г",
-          "price": 950
+          "price": 950,
+          "kbju": {
+            "calories": 28.902,
+            "protein": 2.75,
+            "fat": 1.897,
+            "carbs": 0.207
+          }
         }
       ],
       "preparations": []
@@ -654,12 +834,24 @@
         {
           "name": "0,4 кг",
           "weight": "0,4 кг",
-          "price": 4800
+          "price": 4800,
+          "kbju": {
+            "calories": 150.599,
+            "protein": 5.28,
+            "fat": 6.828,
+            "carbs": 17.007
+          }
         },
         {
           "name": "0,8 кг",
           "weight": "0,8 кг",
-          "price": 8800
+          "price": 8800,
+          "kbju": {
+            "calories": 137.462,
+            "protein": 5.717,
+            "fat": 4.526,
+            "carbs": 18.465
+          }
         }
       ],
       "preparations": []
@@ -676,12 +868,24 @@
         {
           "name": "0,4 кг",
           "weight": "0,4 кг",
-          "price": 2750
+          "price": 2750,
+          "kbju": {
+            "calories": 111.366,
+            "protein": 13.067,
+            "fat": 5.882,
+            "carbs": 1.539
+          }
         },
         {
           "name": "0,8 кг",
           "weight": "0,8 кг",
-          "price": 5100
+          "price": 5100,
+          "kbju": {
+            "calories": 95.445,
+            "protein": 14.234,
+            "fat": 3.82,
+            "carbs": 1.031
+          }
         }
       ],
       "preparations": []
@@ -698,27 +902,57 @@
         {
           "name": "M 40/60",
           "weight": "1 кг",
-          "price": 3000
+          "price": 3000,
+          "kbju": {
+            "calories": 66.9,
+            "protein": 13.95,
+            "fat": 0.7,
+            "carbs": 1.2
+          }
         },
         {
           "name": "L 60/80",
           "weight": "1 кг",
-          "price": 3500
+          "price": 3500,
+          "kbju": {
+            "calories": 66.9,
+            "protein": 13.95,
+            "fat": 0.7,
+            "carbs": 1.2
+          }
         },
         {
           "name": "XL 80/100",
           "weight": "1 кг",
-          "price": 4000
+          "price": 4000,
+          "kbju": {
+            "calories": 66.9,
+            "protein": 13.95,
+            "fat": 0.7,
+            "carbs": 1.2
+          }
         },
         {
           "name": "XXL 100/120",
           "weight": "1 кг",
-          "price": 5000
+          "price": 5000,
+          "kbju": {
+            "calories": 66.9,
+            "protein": 13.95,
+            "fat": 0.7,
+            "carbs": 1.2
+          }
         },
         {
           "name": "XXXL 120+",
           "weight": "1 кг",
-          "price": 6000
+          "price": 6000,
+          "kbju": {
+            "calories": 66.9,
+            "protein": 13.95,
+            "fat": 0.7,
+            "carbs": 1.2
+          }
         }
       ],
       "preparations": []

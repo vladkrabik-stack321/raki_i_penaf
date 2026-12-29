@@ -524,6 +524,23 @@ input[type="number"] { -moz-appearance: textfield; }
 .variant-row .v-name-wrap input:focus { border: 0; background: transparent; }
 .variant-row .v-avail { display: grid; place-items: center; height: 34px; }
 .variant-row .icon-btn { width: 28px; height: 34px; border-radius: 6px; }
+.variant-item { display: grid; gap: 4px; }
+.variant-kbju-row {
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  align-items: center;
+  padding: 0 2px 4px;
+}
+.variant-kbju-label {
+  color: var(--muted-2);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.variant-kbju-row input { padding: 5px 7px; font-size: 11px; }
 .variant-head {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(46px, 0.55fr) minmax(66px, 0.65fr) 30px 28px;
@@ -692,6 +709,8 @@ input[type="number"] { -moz-appearance: textfield; }
   .variant-row .v-name-wrap { padding: 2px 5px; gap: 4px; }
   .variant-row .v-name-wrap input { font-size: 12.5px; padding: 2px 0; }
   .variant-row .icon-btn { width: 26px; }
+  .variant-kbju-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .variant-kbju-label { grid-column: 1 / -1; }
   .dialog-foot { flex-wrap: wrap; }
   .dialog-note { display: none; }
   .builder-product { grid-template-columns: 1fr; }

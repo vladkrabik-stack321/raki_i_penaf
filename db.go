@@ -54,7 +54,11 @@ CREATE TABLE IF NOT EXISTS product_variants (
 	price INTEGER NOT NULL CHECK(price >= 0),
 	sale_mode TEXT NOT NULL DEFAULT '',
 	available INTEGER NOT NULL DEFAULT 1,
-	sort_order INTEGER NOT NULL DEFAULT 0
+	sort_order INTEGER NOT NULL DEFAULT 0,
+	kbju_kcal REAL,
+	kbju_protein REAL,
+	kbju_fat REAL,
+	kbju_carbs REAL
 );
 
 CREATE TABLE IF NOT EXISTS product_preparations (
@@ -191,6 +195,10 @@ func openDB(path string) (*sql.DB, error) {
 	if err = migrateGeographyV3(db); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("migrate geography v3: %w", err)
+	}
+	if err = migrateVariantNutrition(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("migrate variant nutrition: %w", err)
 	}
 	if err = applyProductImages(db); err != nil {
 		db.Close()
@@ -450,10 +458,18 @@ type seedProduct struct {
 }
 
 type seedVariant struct {
-	Name     string `json:"name"`
-	Weight   string `json:"weight"`
-	Price    int64  `json:"price"`
-	SaleMode string `json:"sale_mode"`
+	Name     string         `json:"name"`
+	Weight   string         `json:"weight"`
+	Price    int64          `json:"price"`
+	SaleMode string         `json:"sale_mode"`
+	KBJU     *seedNutrition `json:"kbju"`
+}
+
+type seedNutrition struct {
+	Calories float64 `json:"calories"`
+	Protein  float64 `json:"protein"`
+	Fat      float64 `json:"fat"`
+	Carbs    float64 `json:"carbs"`
 }
 
 func seedIfNeeded(db *sql.DB, seedPath string) error {
@@ -531,8 +547,12 @@ func seedIfNeeded(db *sql.DB, seedPath string) error {
 			if name == "" {
 				name = "Порция"
 			}
-			if _, err = tx.Exec(`INSERT INTO product_variants(product_id,name,weight,price,sale_mode,available,sort_order) VALUES(?,?,?,?,?,1,?)`,
-				pid, name, weight, v.Price*100, v.SaleMode, i); err != nil {
+			var kcal, protein, fat, carbs any
+			if v.KBJU != nil {
+				kcal, protein, fat, carbs = v.KBJU.Calories, v.KBJU.Protein, v.KBJU.Fat, v.KBJU.Carbs
+			}
+			if _, err = tx.Exec(`INSERT INTO product_variants(product_id,name,weight,price,sale_mode,available,sort_order,kbju_kcal,kbju_protein,kbju_fat,kbju_carbs) VALUES(?,?,?,?,?,1,?,?,?,?,?)`,
+				pid, name, weight, v.Price*100, v.SaleMode, i, kcal, protein, fat, carbs); err != nil {
 				return fmt.Errorf("seed variant %s: %w", p.Name, err)
 			}
 		}

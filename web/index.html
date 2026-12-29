@@ -13,7 +13,7 @@
   <meta property="og:image" content="/img/og-cover.jpg">
   <link rel="preload" href="/fonts/CraftworkGroteskGX.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/img/hero-crayfish.jpg" as="image">
-  <link rel="stylesheet" href="/css/site.css?v=20261229-1">
+  <link rel="stylesheet" href="/css/site.css?v=20261229-2">
 </head>
 <body>
   <a class="skip-link" href="#menu">Перейти к меню</a>
@@ -32,6 +32,7 @@
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
         <a href="#menu">Меню</a>
+        <a href="#how-to-eat">Как есть раков</a>
         <a href="#about">О нас</a>
         <a href="#delivery">Доставка</a>
         <a href="#contacts">Контакты</a>
@@ -126,6 +127,57 @@
 
         <div class="menu-groups" id="menuGroups" aria-live="polite">
           <div class="menu-loading"><span class="spinner"></span> Загружаем меню…</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section howto-section" id="how-to-eat" aria-labelledby="howtoTitle">
+      <div class="wrap">
+        <div class="section-head howto-head">
+          <div>
+            <p class="eyebrow">Памятка</p>
+            <h2 id="howtoTitle">Как есть раков</h2>
+            <p class="section-lead">Раки — блюдо, которое приятно есть руками. Вот несколько простых шагов, чтобы добраться до самого вкусного.</p>
+          </div>
+        </div>
+        <div class="howto-grid">
+          <figure class="howto-media">
+            <img src="/img/products/m32.jpg" alt="Варёные раки с лимоном и укропом" loading="lazy" width="800" height="800">
+          </figure>
+          <ol class="howto-steps">
+            <li>
+              <span class="howto-num">01</span>
+              <div>
+                <h3>Разогрейте и подайте</h3>
+                <p>Если раки остыли, прогрейте их 5–7 минут в бульоне или соусе на среднем огне. Подавайте сразу — с лимоном, зеленью и вашим соусом.</p>
+              </div>
+            </li>
+            <li>
+              <span class="howto-num">02</span>
+              <div>
+                <h3>Разберите клешни</h3>
+                <p>Отделите клешни от туловища, аккуратно надломите панцирь и достаньте мясо. Крупные клешни удобно раскрывать специальными щипцами.</p>
+              </div>
+            </li>
+            <li>
+              <span class="howto-num">03</span>
+              <div>
+                <h3>Достаньте хвост</h3>
+                <p>Отделите хвостовую часть, надломите панцирь по бокам и снимите его. Мясо едят целиком, а тёмную кишечную жилку вдоль хвоста лучше удалить.</p>
+              </div>
+            </li>
+            <li>
+              <span class="howto-num">04</span>
+              <div>
+                <h3>Разберите головогрудь</h3>
+                <p>Внутри головогруди — нежное мясо у основания ног, печень и, если попадётся, икра. Их едят ложкой, а панцирь и усики оставляют на тарелке.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="howto-tip">
+          <span>Совет</span>
+          <p>Ешьте раков руками и не торопитесь. Бульон или соус из заказа подчеркнёт вкус, а холодный квас или напитки из барной карты хорошо освежат.</p>
         </div>
       </div>
     </section>
@@ -233,6 +285,7 @@
       </div>
       <nav class="footer-nav" aria-label="Меню в подвале">
         <a href="#menu">Меню</a>
+        <a href="#how-to-eat">Как есть раков</a>
         <a href="#about">О нас</a>
         <a href="#delivery">Доставка</a>
         <a href="#contacts">Контакты</a>
@@ -267,6 +320,15 @@
         <p class="eyebrow" id="productModalCategory">Меню</p>
         <h2 id="productModalTitle">Блюдо</h2>
         <p class="product-modal-desc" id="productModalDesc"></p>
+        <div class="kbju-panel" id="kbjuBlock" hidden>
+          <p class="option-label">КБЖУ на 100 г</p>
+          <div class="kbju-grid">
+            <div><span>Калорийность</span><strong id="kbjuCalories">—</strong><small>ккал</small></div>
+            <div><span>Белки</span><strong id="kbjuProtein">—</strong><small>г</small></div>
+            <div><span>Жиры</span><strong id="kbjuFat">—</strong><small>г</small></div>
+            <div><span>Углеводы</span><strong id="kbjuCarbs">—</strong><small>г</small></div>
+          </div>
+        </div>
         <div class="option-block" id="variantBlock">
           <p class="option-label">Выберите вариант</p>
           <div class="variant-list" id="variantList" role="radiogroup" aria-label="Вариант"></div>
@@ -347,6 +409,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="/js/site.js?v=20261229-1" defer></script>
+  <script src="/js/site.js?v=20261229-2" defer></script>
 </body>
 </html>

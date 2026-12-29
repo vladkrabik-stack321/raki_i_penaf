@@ -539,16 +539,27 @@
     const price = variant.price != null ? (Number(variant.price) / 100) : "";
     const badge = variantBadge({ name: variant.name || "", weight: variant.weight || "" });
     const hasBadge = Boolean(String(variant.name || "").trim() || String(variant.weight || "").trim());
+    const kbju = variant.kbju || {};
+    const kbjuValue = (key) => (kbju[key] != null ? kbju[key] : "");
     return `
-      <div class="variant-row" data-variant-row data-id="${variant.id || ""}">
-        <div class="v-name-wrap">
-          <span class="variant-badge ${badge.cls}" data-v-badge ${hasBadge ? "" : "hidden"}>${escapeHtml(badge.label)}</span>
-          <input data-v-name placeholder="Название" value="${escapeHtml(variant.name || "")}" maxlength="120">
+      <div class="variant-item" data-variant-row data-id="${variant.id || ""}">
+        <div class="variant-row">
+          <div class="v-name-wrap">
+            <span class="variant-badge ${badge.cls}" data-v-badge ${hasBadge ? "" : "hidden"}>${escapeHtml(badge.label)}</span>
+            <input data-v-name placeholder="Название" value="${escapeHtml(variant.name || "")}" maxlength="120">
+          </div>
+          <input data-v-weight placeholder="Вес" value="${escapeHtml(variant.weight || "")}" maxlength="40">
+          <input data-v-price type="number" min="0" step="0.01" placeholder="Цена, ₽" value="${price}">
+          <label class="v-avail" title="Доступен"><input type="checkbox" data-v-available ${variant.available === false ? "" : "checked"}></label>
+          <button class="icon-btn" type="button" data-v-remove title="Удалить вариант">×</button>
         </div>
-        <input data-v-weight placeholder="Вес" value="${escapeHtml(variant.weight || "")}" maxlength="40">
-        <input data-v-price type="number" min="0" step="0.01" placeholder="Цена, ₽" value="${price}">
-        <label class="v-avail" title="Доступен"><input type="checkbox" data-v-available ${variant.available === false ? "" : "checked"}></label>
-        <button class="icon-btn" type="button" data-v-remove title="Удалить вариант">×</button>
+        <div class="variant-kbju-row">
+          <span class="variant-kbju-label">КБЖУ на 100 г</span>
+          <input data-v-kbju="calories" type="number" min="0" step="0.001" placeholder="Ккал" value="${escapeHtml(kbjuValue("calories"))}">
+          <input data-v-kbju="protein" type="number" min="0" step="0.001" placeholder="Белки, г" value="${escapeHtml(kbjuValue("protein"))}">
+          <input data-v-kbju="fat" type="number" min="0" step="0.001" placeholder="Жиры, г" value="${escapeHtml(kbjuValue("fat"))}">
+          <input data-v-kbju="carbs" type="number" min="0" step="0.001" placeholder="Углеводы, г" value="${escapeHtml(kbjuValue("carbs"))}">
+        </div>
       </div>`;
   }
 
@@ -624,6 +635,13 @@
       const priceRub = Number(row.querySelector("[data-v-price]").value) || 0;
       const available = row.querySelector("[data-v-available]").checked;
       const id = Number(row.dataset.id) || 0;
+      const kbju = {};
+      let hasKBJU = false;
+      for (const key of ["calories", "protein", "fat", "carbs"]) {
+        const raw = row.querySelector(`[data-v-kbju="${key}"]`).value.trim();
+        if (raw !== "") hasKBJU = true;
+        kbju[key] = raw === "" ? NaN : Number(raw.replace(",", "."));
+      }
       return {
         id,
         name: name || "Порция",
@@ -632,6 +650,7 @@
         available,
         sale_mode: "",
         sort_order: 0,
+        kbju: hasKBJU ? kbju : null,
       };
     }).filter((variant) => variant.price > 0 || variant.name !== "Порция");
   }
@@ -645,6 +664,10 @@
     const variants = collectVariants();
     if (!variants.length) { toast("Добавьте хотя бы один вариант с ценой"); return; }
     if (variants.some((variant) => variant.price < 0)) { toast("Цена не может быть отрицательной"); return; }
+    if (variants.some((variant) => variant.kbju && Object.values(variant.kbju).some((value) => !Number.isFinite(value) || value < 0))) {
+      toast("Заполните все четыре значения КБЖУ или оставьте поля пустыми");
+      return;
+    }
 
     const payload = {
       category_id: categoryId,

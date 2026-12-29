@@ -39,6 +39,49 @@
     return `${new Intl.NumberFormat("ru-RU").format(rubles)} ₽`;
   }
 
+  function formatNumber(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return "—";
+    return n.toLocaleString("ru-RU", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+  }
+
+  function validKBJU(value) {
+    if (!value) return null;
+    const result = {
+      calories: Number(value.calories),
+      protein: Number(value.protein),
+      fat: Number(value.fat),
+      carbs: Number(value.carbs),
+    };
+    return Object.values(result).every(Number.isFinite) ? result : null;
+  }
+
+  // Cards show one value when all variants match, or a min–max range when KBJU
+  // differs by weight/portion. The modal shows the exact value for the chosen variant.
+  function kbjuSummary(product) {
+    const list = (product.variants || []).map((variant) => validKBJU(variant.kbju)).filter(Boolean);
+    if (!list.length) return null;
+    const summary = {};
+    for (const key of ["calories", "protein", "fat", "carbs"]) {
+      const values = list.map((item) => item[key]);
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      summary[key] = Math.abs(max - min) < 0.05
+        ? formatNumber(min)
+        : `${formatNumber(min)}–${formatNumber(max)}`;
+    }
+    return summary;
+  }
+
+  function kbjuLineHTML(product) {
+    const kbju = kbjuSummary(product);
+    if (!kbju) return "";
+    return `<p class="dish-kbju" title="Пищевая ценность на 100 г: калорийность, белки, жиры, углеводы">
+      <span class="dish-kbju-label">КБЖУ на 100 г</span>
+      <span class="dish-kbju-values"><strong>${kbju.calories}</strong> ккал <i>·</i> Б ${kbju.protein} <i>·</i> Ж ${kbju.fat} <i>·</i> У ${kbju.carbs}</span>
+    </p>`;
+  }
+
   function plural(n, forms) {
     const mod10 = n % 10;
     const mod100 = n % 100;
@@ -445,6 +488,7 @@
           <div class="dish-name"><button type="button" data-product="${product.id}">${escapeHtml(product.name)}</button></div>
           ${product.description ? `<p class="dish-desc">${escapeHtml(product.description)}</p>` : ""}
           <p class="dish-weight">${escapeHtml(weightLabel(product))}</p>
+          ${kbjuLineHTML(product)}
           <div class="dish-foot">
             ${priceBadgeHTML(product)}
             ${cartCtaHTML(product)}
@@ -846,6 +890,26 @@
     syncScrollLock();
   }
 
+  function updateModalKBJU() {
+    const product = state.currentProduct;
+    const block = $("#kbjuBlock");
+    if (!product || !block) return;
+    const variants = product.variants || [];
+    const variant = variants.find((v) => v.id === state.selectedVariantId)
+      || availableVariants(product)[0]
+      || variants[0];
+    const kbju = validKBJU(variant && variant.kbju);
+    if (!kbju) {
+      block.hidden = true;
+      return;
+    }
+    block.hidden = false;
+    $("#kbjuCalories").textContent = formatNumber(kbju.calories);
+    $("#kbjuProtein").textContent = formatNumber(kbju.protein);
+    $("#kbjuFat").textContent = formatNumber(kbju.fat);
+    $("#kbjuCarbs").textContent = formatNumber(kbju.carbs);
+  }
+
   function updateModalPrice() {
     const product = state.currentProduct;
     if (!product) return;
@@ -854,6 +918,7 @@
     $("#modalPrice").textContent = money(unit * state.qty);
     $("#qtyValue").textContent = String(state.qty);
     $("#addToCart").disabled = !variant || variant.available === false;
+    updateModalKBJU();
   }
 
   /* ---------- events ---------- */

@@ -15,15 +15,24 @@ type Category struct {
 	Children     []Category `json:"children,omitempty"`
 }
 
+// Nutrition holds KBJU values per 100 g of a dish.
+type Nutrition struct {
+	Calories float64 `json:"calories"`
+	Protein  float64 `json:"protein"`
+	Fat      float64 `json:"fat"`
+	Carbs    float64 `json:"carbs"`
+}
+
 // ProductVariant is a sellable unit of a product: size, weight or volume.
 type ProductVariant struct {
-	ID        int64  `json:"id"`
-	Name      string `json:"name"`
-	Weight    string `json:"weight"`
-	Price     int64  `json:"price"`
-	SaleMode  string `json:"sale_mode,omitempty"`
-	Available bool   `json:"available"`
-	SortOrder int    `json:"sort_order"`
+	ID        int64      `json:"id"`
+	Name      string     `json:"name"`
+	Weight    string     `json:"weight"`
+	Price     int64      `json:"price"`
+	SaleMode  string     `json:"sale_mode,omitempty"`
+	Available bool       `json:"available"`
+	SortOrder int        `json:"sort_order"`
+	KBJU      *Nutrition `json:"kbju,omitempty"`
 }
 
 // Product is a menu item exposed by both the public and admin APIs.
@@ -162,13 +171,14 @@ type ProductInput struct {
 }
 
 type ProductVariantInput struct {
-	ID        int64  `json:"id"`
-	Name      string `json:"name"`
-	Weight    string `json:"weight"`
-	Price     int64  `json:"price"`
-	SaleMode  string `json:"sale_mode"`
-	Available *bool  `json:"available"`
-	SortOrder int    `json:"sort_order"`
+	ID        int64      `json:"id"`
+	Name      string     `json:"name"`
+	Weight    string     `json:"weight"`
+	Price     int64      `json:"price"`
+	SaleMode  string     `json:"sale_mode"`
+	Available *bool      `json:"available"`
+	SortOrder int        `json:"sort_order"`
+	KBJU      *Nutrition `json:"kbju"`
 }
 
 type CategoryInput struct {
