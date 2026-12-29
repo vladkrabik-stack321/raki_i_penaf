@@ -1,4 +1,4 @@
-/* Раки в Пене — storefront logic */
+/* Раки в Пене – storefront logic */
 (() => {
   "use strict";
 
@@ -41,7 +41,7 @@
 
   function formatNumber(value) {
     const n = Number(value);
-    if (!Number.isFinite(n)) return "—";
+    if (!Number.isFinite(n)) return "–";
     return n.toLocaleString("ru-RU", { minimumFractionDigits: 0, maximumFractionDigits: 1 });
   }
 
@@ -239,13 +239,13 @@
     const siteName = settings.site_name || "Раки в Пене";
     const phoneText = settings.phone || "+7 (903) 979-13-60";
     const emailText = settings.email || "info@rakipena.ru";
-    const hoursText = settings.hours || "Ежедневно 10:00 — 23:00";
+    const hoursText = settings.hours || "Ежедневно 10:00 – 23:00";
 
-    document.title = `${siteName} — живые раки и морепродукты с доставкой по Москве и Московской области`;
+    document.title = `${siteName} – живые раки и морепродукты с доставкой по Москве и Московской области`;
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", `${siteName} — раки и морепродукты с доставкой по Москве и Московской области`);
+    if (ogTitle) ogTitle.setAttribute("content", `${siteName} – раки и морепродукты с доставкой по Москве и Московской области`);
     const brand = $(".brand");
-    if (brand) brand.setAttribute("aria-label", `${siteName} — на главную`);
+    if (brand) brand.setAttribute("aria-label", `${siteName} – на главную`);
     const brandLogo = brand ? brand.querySelector("img") : null;
     if (brandLogo) brandLogo.setAttribute("alt", siteName);
     const footerSiteName = $("#footerSiteName");
@@ -534,7 +534,7 @@
   function emptyCartHTML() {
     return `<div class="cart-empty">
       <img src="/img/logo-icon-red.svg" alt="" width="52" height="53" aria-hidden="true">
-      <p>Пока пусто. Добавьте раков или морепродукты из меню — сумму посчитаем сразу.</p>
+      <p>Пока пусто. Добавьте раков или морепродукты из меню – сумму посчитаем сразу.</p>
       <button class="btn btn-primary" type="button" data-cart-action="menu">В меню</button>
     </div>`;
   }
@@ -602,7 +602,7 @@
     button.textContent = state.checkout.submitting ? "Оформляем…" : "Оформить заказ";
     const errorEl = $("#checkoutError");
     if (errorEl && errorEl.dataset.kind === "unavailable") {
-      if (hasUnavailable) setCheckoutError("В корзине есть недоступные позиции — удалите их, чтобы оформить заказ.", "unavailable");
+      if (hasUnavailable) setCheckoutError("В корзине есть недоступные позиции – удалите их, чтобы оформить заказ.", "unavailable");
       else setCheckoutError("");
     }
   }
@@ -668,7 +668,7 @@
           <div class="cart-item-main">
             <p class="cart-item-name">${escapeHtml(item.product_name)}</p>
             ${meta.length ? `<p class="cart-item-meta">${meta.join("")}</p>` : ""}
-            ${item.available === false ? `<p class="cart-unavailable">Недоступно — удалите позицию</p>` : ""}
+            ${item.available === false ? `<p class="cart-unavailable">Недоступно – удалите позицию</p>` : ""}
             <div class="cart-item-bottom">
               <div class="mini-qty">
                 <button type="button" data-cart-action="dec" data-id="${item.id}" aria-label="Уменьшить количество">−</button>
@@ -693,11 +693,11 @@
     event.preventDefault();
     if (state.checkout.submitting) return;
     if (!state.cart.items.length) {
-      setCheckoutError("Корзина пуста — добавьте блюда из меню.");
+      setCheckoutError("Корзина пуста – добавьте блюда из меню.");
       return;
     }
     if (state.cart.items.some((item) => item.available === false)) {
-      setCheckoutError("В корзине есть недоступные позиции — удалите их, чтобы оформить заказ.", "unavailable");
+      setCheckoutError("В корзине есть недоступные позиции – удалите их, чтобы оформить заказ.", "unavailable");
       return;
     }
     const phone = $("#coPhone").value.trim();
@@ -707,7 +707,7 @@
     const comment = $("#coComment").value.trim();
 
     if ((phone.match(/\d/g) || []).length < 10) {
-      setCheckoutError("Укажите корректный телефон — менеджер перезвонит для подтверждения заказа.");
+      setCheckoutError("Укажите корректный телефон – менеджер перезвонит для подтверждения заказа.");
       $("#coPhone").focus();
       return;
     }

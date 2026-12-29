@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Админ-панель — Раки в Пене</title>
+  <title>Админ-панель – Раки в Пене</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/admin.css?v=20261229-1">
+  <link rel="stylesheet" href="/css/admin.css?v=20261229-2">
 </head>
 <body>
   <!-- Login -->
@@ -67,8 +67,8 @@
         <div class="user-box">
           <div class="user-avatar" id="userAvatar">A</div>
           <div class="user-meta">
-            <strong id="userName">—</strong>
-            <span id="userRole">—</span>
+            <strong id="userName">–</strong>
+            <span id="userRole">–</span>
           </div>
           <button class="icon-btn" type="button" id="logoutBtn" title="Выйти" aria-label="Выйти">⏻</button>
         </div>
@@ -198,7 +198,7 @@
               <article class="panel order-success" id="newOrderSuccess" hidden>
                 <p class="eyebrow">Готово</p>
                 <h2>Заказ создан</h2>
-                <p>Номер заказа <strong id="successCode">—</strong></p>
+                <p>Номер заказа <strong id="successCode">–</strong></p>
                 <p class="success-total" id="successTotal">0 ₽</p>
                 <p class="hint" id="newOrderSuccessNote">Заказ сохранён. Управлять заказами может только администратор.</p>
                 <div class="success-actions">
@@ -254,7 +254,7 @@
         <!-- Staff -->
         <section class="page" id="page-staff" hidden>
           <div class="toolbar">
-            <p class="toolbar-note">Роли: администратор — полный доступ; менеджер — создание заказов и просмотр меню. Остальные разделы менеджеру недоступны.</p>
+            <p class="toolbar-note">Роли: администратор – полный доступ; менеджер – создание заказов и просмотр меню. Остальные разделы менеджеру недоступны.</p>
             <button class="btn btn-primary btn-sm" type="button" id="staffAdd">+ Сотрудник</button>
           </div>
           <div class="panel">
@@ -339,7 +339,7 @@
             <button class="btn btn-ghost btn-sm" type="button" id="variantAdd">+ Вариант</button>
           </div>
           <div class="variant-rows" id="variantRows"></div>
-          <p class="hint">Цена в рублях. Для раков добавляйте размеры и вес отдельными вариантами. КБЖУ указывается на 100 г; если данных нет — оставьте поля пустыми.</p>
+          <p class="hint">Цена в рублях. Для раков добавляйте размеры и вес отдельными вариантами. КБЖУ указывается на 100 г; если данных нет – оставьте поля пустыми.</p>
           <label>Способы приготовления<textarea id="p_preparations" rows="4" placeholder="По одному на строку"></textarea></label>
         </div>
       </div>
@@ -361,7 +361,7 @@
       <div class="dialog-body form-grid">
         <label>Название<input type="text" id="c_name" required maxlength="120"></label>
         <label>Slug<input type="text" id="c_slug" maxlength="120" placeholder="создаётся автоматически"></label>
-        <label class="span2">Родительская категория<select id="c_parent"><option value="0">— верхний уровень —</option></select></label>
+        <label class="span2">Родительская категория<select id="c_parent"><option value="0">– верхний уровень –</option></select></label>
         <label class="span2">Описание<textarea id="c_description" rows="2" maxlength="300"></textarea></label>
         <label>Порядок<input type="number" id="c_sort" value="0" step="1"></label>
         <label class="check-line"><input type="checkbox" id="c_active" checked> Активна</label>
@@ -411,6 +411,6 @@
   </dialog>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="/js/admin.js?v=20261229-1" defer></script>
+  <script src="/js/admin.js?v=20261229-2" defer></script>
 </body>
 </html>

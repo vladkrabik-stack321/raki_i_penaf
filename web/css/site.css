@@ -38,7 +38,7 @@
   --wrap: 1180px;
   --header-h: 76px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --size-fg: #fff7ec;
+  --size-fg: #ffffff;
   --size-xxxl-bg: #8f2112;
   --size-xxl-bg: #b45309;
   --size-xl-bg: #8e2a6b;
@@ -755,7 +755,8 @@ section[id], div[id="menu"] { scroll-margin-top: calc(var(--header-h) + 14px); }
   font-size: 14.5px;
   font-weight: 600;
 }
-.about-list span { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--red); }
+.about-list > li > span:first-child { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: var(--red); }
+.about-list .size-chip { font-size: 0.82em; letter-spacing: 0.04em; color: #ffffff; }
 
 /* ---------- delivery ---------- */
 .delivery-section { background: var(--paper); }

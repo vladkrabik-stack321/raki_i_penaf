@@ -200,6 +200,10 @@ func openDB(path string) (*sql.DB, error) {
 		db.Close()
 		return nil, fmt.Errorf("migrate variant nutrition: %w", err)
 	}
+	if err = migrateShortDashes(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("migrate short dashes: %w", err)
+	}
 	if err = applyProductImages(db); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("product images: %w", err)
@@ -342,7 +346,7 @@ var defaultProductImages = map[string]string{
 	"midii/Мидии в томатном соусе":                                  "/img/products/m44.jpg",
 	"pivo-razlivnoe/Айингер Лагер Хелль":                            "/img/products/p38.jpg",
 	"pivo-razlivnoe/Вогельсбергер Шопхен Хеллес":                    "/img/products/p39.jpg",
-	"pivo-razlivnoe/Пауланер — Оридж. Мюнх. Хелль":                  "/img/products/p40.jpg",
+	"pivo-razlivnoe/Пауланер – Оридж. Мюнх. Хелль":                  "/img/products/p40.jpg",
 	"pivo-razlivnoe/Радебергер Пилснер":                             "/img/products/p41.jpg",
 	"pivo-razlivnoe/Хофбр. Траунштайн Хеллес":                       "/img/products/p42.jpg",
 	"pivo-razlivnoe/Якобинус Клостербир Хефевайцен":                 "/img/products/p43.jpg",
@@ -595,7 +599,7 @@ func defaultSettings() SiteSettings {
 		Phone:        "+7 (903) 979-13-60",
 		Email:        "info@rakipena.ru",
 		Address:      moscowDeliveryAddress,
-		Hours:        "Ежедневно 10:00 — 23:00",
+		Hours:        "Ежедневно 10:00 – 23:00",
 		DeliveryNote: moscowDeliveryNote,
 		VK:           "",
 	}

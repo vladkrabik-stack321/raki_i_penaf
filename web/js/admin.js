@@ -1,4 +1,4 @@
-/* Раки в Пене — admin panel logic */
+/* Раки в Пене – admin panel logic */
 (() => {
   "use strict";
 
@@ -74,7 +74,7 @@
   }
 
   function formatDate(value) {
-    if (!value) return "—";
+    if (!value) return "–";
     const iso = String(value).includes("T") ? String(value) : String(value).replace(" ", "T") + "Z";
     const date = new Date(iso);
     if (Number.isNaN(date.getTime())) return String(value);
@@ -380,7 +380,7 @@
   function populateParentSelect(excludeId) {
     const select = $("#c_parent");
     const roots = state.categoryOptions.filter((c) => !c.parent_id && c.id !== excludeId);
-    select.innerHTML = `<option value="0">— верхний уровень —</option>` +
+    select.innerHTML = `<option value="0">– верхний уровень –</option>` +
       roots.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
   }
 
@@ -410,7 +410,7 @@
         <td class="cell-actions">
           ${canEdit ? `
             <button class="row-btn" type="button" data-category-edit="${category.id}">Изменить</button>
-            <button class="row-btn danger" type="button" data-category-delete="${category.id}">Удалить</button>` : "—"}
+            <button class="row-btn danger" type="button" data-category-delete="${category.id}">Удалить</button>` : "–"}
         </td>
       </tr>`).join("");
   }
@@ -522,14 +522,14 @@
             <span class="cell-title">${escapeHtml(product.name)}</span>
             <span class="cell-sub">${variants.length} ${variants.length === 1 ? "вариант" : "вариантов"} · доступно ${availableVariants}</span>
           </td>
-          <td>${escapeHtml(paths.get(product.category_id) || product.category || "—")}</td>
+          <td>${escapeHtml(paths.get(product.category_id) || product.category || "–")}</td>
           <td class="price-cell">${escapeHtml(product.price_display || money(product.price_min))}<small>${variants.map((v) => escapeHtml(v.name)).slice(0, 2).join(", ")}</small></td>
           <td>${product.available ? `<span class="badge is-done">В продаже</span>` : `<span class="badge is-off">Скрыто</span>`}</td>
-          <td>${product.featured ? `<span class="badge is-ready">Хит</span>` : "—"}</td>
+          <td>${product.featured ? `<span class="badge is-ready">Хит</span>` : "–"}</td>
           <td class="cell-actions">
             ${canEdit ? `
               <button class="row-btn" type="button" data-product-edit="${product.id}">Изменить</button>
-              <button class="row-btn danger" type="button" data-product-delete="${product.id}">Удалить</button>` : "—"}
+              <button class="row-btn danger" type="button" data-product-delete="${product.id}">Удалить</button>` : "–"}
           </td>
         </tr>`;
     }).join("");
@@ -1091,7 +1091,7 @@
       body.innerHTML = state.staff.map((user) => `
         <tr>
           <td><span class="cell-title">${escapeHtml(user.username)}</span></td>
-          <td>${escapeHtml(user.display_name || "—")}</td>
+          <td>${escapeHtml(user.display_name || "–")}</td>
           <td>${ROLES[user.role] || user.role}</td>
           <td>${user.active ? `<span class="badge is-done">Активен</span>` : `<span class="badge is-off">Отключён</span>`}</td>
           <td>${formatDate(user.created_at)}</td>
@@ -1194,7 +1194,7 @@
         payload[key] = form.elements[key] ? form.elements[key].value.trim() : "";
       });
       await api("/api/v1/admin/settings", { method: "PUT", body: payload });
-      toast("Настройки сохранены — они появятся на сайте после обновления страницы");
+      toast("Настройки сохранены – они появятся на сайте после обновления страницы");
     } catch (error) {
       toast(error.message);
     } finally {
