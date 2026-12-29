@@ -13,7 +13,7 @@
   <meta property="og:image" content="/img/og-cover.jpg">
   <link rel="preload" href="/fonts/CraftworkGroteskGX.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/img/hero-crayfish.jpg" as="image">
-  <link rel="stylesheet" href="/css/site.css?v=20261229-6">
+  <link rel="stylesheet" href="/css/site.css?v=20261229-7">
 </head>
 <body>
   <a class="skip-link" href="#menu">Перейти к меню</a>
@@ -373,6 +373,18 @@
       </div>
     </div>
     <div class="drawer-foot" id="cartFoot" hidden>
+      <button class="drawer-foot-toggle" id="cartFootToggle" type="button" aria-expanded="true" aria-controls="cartSummary checkoutForm">
+        <span class="drawer-foot-handle" aria-hidden="true"></span>
+        <span class="drawer-foot-toggle-row">
+          <span class="drawer-foot-toggle-total">Итого <strong id="cartFootTotal">0 ₽</strong></span>
+          <span class="drawer-foot-toggle-action">
+            <span class="drawer-foot-toggle-collapse">Свернуть</span>
+            <span class="drawer-foot-toggle-expand">Развернуть</span>
+            <svg class="drawer-foot-toggle-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+      </button>
+      <div class="drawer-foot-scroll">
       <div id="cartSummary">
         <div class="cart-total-row"><span>Итого</span><strong id="cartTotal">0 ₽</strong></div>
         <p class="cart-note">Стоимость доставки уточнит менеджер. Оплата при получении.</p>
@@ -410,11 +422,12 @@
         <button class="btn btn-primary btn-wide" type="submit" id="checkoutSubmit">Оформить заказ</button>
         <p class="checkout-hint">Менеджер свяжется с вами для подтверждения заказа. <span id="checkoutHours">Ежедневно 10:00–23:00</span></p>
       </form>
+      </div>
     </div>
   </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="/js/site.js?v=20261229-3" defer></script>
+  <script src="/js/site.js?v=20261229-4" defer></script>
 </body>
 </html>

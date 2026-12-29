@@ -620,6 +620,14 @@
     </div>`;
   }
 
+  function setCartFootCollapsed(collapsed) {
+    const foot = $("#cartFoot");
+    const toggle = $("#cartFootToggle");
+    if (!foot || !toggle) return;
+    foot.classList.toggle("is-collapsed", collapsed);
+    toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  }
+
   function renderCart() {
     const items = state.cart.items || [];
     const count = state.cart.count || 0;
@@ -641,6 +649,7 @@
       summary.hidden = true;
       foot.hidden = true;
       foot.classList.remove("is-empty");
+      setCartFootCollapsed(false);
       return;
     }
 
@@ -649,6 +658,7 @@
       summary.hidden = true;
       foot.hidden = true;
       foot.classList.remove("is-empty");
+      setCartFootCollapsed(false);
       return;
     }
 
@@ -686,6 +696,8 @@
     foot.hidden = false;
     foot.classList.remove("is-empty");
     $("#cartTotal").textContent = money(state.cart.total);
+    const footTotal = $("#cartFootTotal");
+    if (footTotal) footTotal.textContent = money(state.cart.total);
     updateCheckoutState();
   }
 
@@ -794,6 +806,7 @@
 
   function openCart() {
     if (!$("#cartDrawer")) return;
+    setCartFootCollapsed(false);
     $("#cartOverlay").hidden = false;
     document.body.classList.add("no-scroll");
     requestAnimationFrame(() => {
@@ -1009,6 +1022,18 @@
     $("#cartFab").addEventListener("click", openCart);
     $("#cartClose").addEventListener("click", () => closeCart());
     $("#cartOverlay").addEventListener("click", () => closeCart());
+    const cartFootToggle = $("#cartFootToggle");
+    if (cartFootToggle) {
+      cartFootToggle.addEventListener("click", () => {
+        const foot = $("#cartFoot");
+        const nextCollapsed = !foot.classList.contains("is-collapsed");
+        setCartFootCollapsed(nextCollapsed);
+        foot.scrollTop = 0;
+        const footScroll = $(".drawer-foot-scroll");
+        if (footScroll) footScroll.scrollTop = 0;
+        if (nextCollapsed) $("#cartBody").scrollTop = 0;
+      });
+    }
 
     $("#cartBody").addEventListener("click", (event) => {
       if (event.target.closest("[data-checkout-done]")) {
