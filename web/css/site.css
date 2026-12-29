@@ -386,16 +386,22 @@ section[id], div[id="menu"] { scroll-margin-top: calc(var(--header-h) + 14px); }
 .marquee-track {
   display: flex;
   align-items: center;
-  gap: 26px;
   width: max-content;
   animation: marquee 34s linear infinite;
+}
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 26px;
+  padding-right: 26px;
   font-family: "Raznochin", Georgia, serif;
   font-size: 21px;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
-.marquee-track i { font-style: normal; opacity: 0.55; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-group i { font-style: normal; opacity: 0.55; }
+@keyframes marquee { to { transform: translateX(-12.5%); } }
 
 /* ---------- featured ---------- */
 .featured-section { background: var(--paper); }
