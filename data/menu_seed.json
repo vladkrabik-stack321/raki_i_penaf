@@ -4,7 +4,7 @@
       "slug": "kuhnya",
       "name": "Кухня",
       "parent": null,
-      "sort": 10,
+      "sort": 20,
       "description": "Завтраки, закуски, салаты, стрит-фуд и горячие блюда"
     },
     {
@@ -46,7 +46,7 @@
       "slug": "moreprodukty",
       "name": "Морепродукты",
       "parent": null,
-      "sort": 20,
+      "sort": 30,
       "description": "Креветки, крабы, плато на льду и мидии"
     },
     {
@@ -88,7 +88,7 @@
       "slug": "raki",
       "name": "Раки",
       "parent": null,
-      "sort": 30,
+      "sort": 10,
       "description": "Живые, варёные и жареные раки"
     },
     {

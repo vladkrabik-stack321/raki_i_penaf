@@ -184,6 +184,14 @@ func openDB(path string) (*sql.DB, error) {
 		db.Close()
 		return nil, fmt.Errorf("migrate menu v2: %w", err)
 	}
+	if err = migrateMenuOrderV3(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("migrate menu order v3: %w", err)
+	}
+	if err = migrateGeographyV3(db); err != nil {
+		db.Close()
+		return nil, fmt.Errorf("migrate geography v3: %w", err)
+	}
 	if err = applyProductImages(db); err != nil {
 		db.Close()
 		return nil, fmt.Errorf("product images: %w", err)
@@ -566,10 +574,10 @@ func defaultSettings() SiteSettings {
 		SiteName:     "Раки в Пене",
 		Phone:        "+7 (903) 979-13-60",
 		Email:        "info@rakipena.ru",
-		Address:      "Тюмень · доставка по городу",
+		Address:      moscowDeliveryAddress,
 		Hours:        "Ежедневно 10:00 — 23:00",
-		DeliveryNote: "Доставка по городу. Стоимость и зону доставки уточнит оператор по телефону.",
-		VK:           "https://vk.com/rakipena_tmn",
+		DeliveryNote: moscowDeliveryNote,
+		VK:           "",
 	}
 }
 

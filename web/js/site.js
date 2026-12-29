@@ -181,11 +181,13 @@
     return match ? `с ${match[1]} до ${match[2]}` : String(text || "");
   }
 
+  const DEFAULT_CITY = "Москва и Московская область";
+
   function cityFromAddress(address) {
     const raw = String(address || "").trim();
-    if (!raw) return "Тюмень";
+    if (!raw) return DEFAULT_CITY;
     const first = raw.split(/[·,]/)[0].trim().replace(/^г\.?\s*/i, "");
-    return first || "Тюмень";
+    return first || DEFAULT_CITY;
   }
 
   function applySettings(settings) {
@@ -196,9 +198,9 @@
     const emailText = settings.email || "info@rakipena.ru";
     const hoursText = settings.hours || "Ежедневно 10:00 — 23:00";
 
-    document.title = `${siteName} — живые раки и морепродукты с доставкой`;
+    document.title = `${siteName} — живые раки и морепродукты с доставкой по Москве и Московской области`;
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", `${siteName} — раки и морепродукты`);
+    if (ogTitle) ogTitle.setAttribute("content", `${siteName} — раки и морепродукты с доставкой по Москве и Московской области`);
     const brand = $(".brand");
     if (brand) brand.setAttribute("aria-label", `${siteName} — на главную`);
     const brandLogo = brand ? brand.querySelector("img") : null;
@@ -233,7 +235,7 @@
     if (deliveryHoursInline) deliveryHoursInline.textContent = shortHours;
 
     const city = cityFromAddress(settings.address);
-    for (const selector of ["#topbarCity", "#heroCity", "#aboutCity", "#deliveryCity", "#footerCity"]) {
+    for (const selector of ["#topbarCity", "#heroCity"]) {
       const el = $(selector);
       if (el) el.textContent = city;
     }
@@ -241,7 +243,11 @@
     if (settings.address) {
       $("#contactAddress").textContent = settings.address;
       const footerAddress = $("#footerAddress");
-      if (footerAddress) footerAddress.textContent = settings.address;
+      if (footerAddress) {
+        footerAddress.textContent = /доставка/i.test(settings.address)
+          ? settings.address
+          : `${settings.address} · доставка ежедневно`;
+      }
     }
     if (settings.delivery_note) $("#deliveryNote").textContent = settings.delivery_note;
 
@@ -799,7 +805,10 @@
     const sellable = availableVariants(product);
     state.selectedVariantId = sellable[0]?.id ?? variants[0]?.id ?? null;
 
-    $("#variantList").innerHTML = variants.map((variant) => {
+    const variantBlock = $("#variantBlock");
+    const showVariants = variants.length > 1;
+    variantBlock.hidden = !showVariants;
+    $("#variantList").innerHTML = showVariants ? variants.map((variant) => {
       const display = variantDisplay(variant);
       return `
       <label class="variant-option">
@@ -813,7 +822,7 @@
           <small class="variant-option-price">${money(variant.price)}</small>
         </span>
       </label>`;
-    }).join("");
+    }).join("") : "";
 
     const preparations = product.preparation_options || [];
     state.selectedPrep = preparations[0] || "";
