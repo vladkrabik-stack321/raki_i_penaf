@@ -186,6 +186,7 @@ func (a *App) routes() *http.ServeMux {
 	mux.HandleFunc("GET /api/v1/admin/orders", a.requireAdmin(a.handleAdminOrders))
 	mux.HandleFunc("POST /api/v1/admin/orders", a.requireRoles(a.handleAdminCreateOrder, "admin", "manager"))
 	mux.HandleFunc("GET /api/v1/admin/orders/{id}", a.requireAdmin(a.handleAdminOrder))
+	mux.HandleFunc("DELETE /api/v1/admin/orders/{id}", a.requireAdmin(a.handleDeleteOrder))
 	mux.HandleFunc("PATCH /api/v1/admin/orders/{id}/status", a.requireAdmin(a.handleUpdateOrderStatus))
 	mux.HandleFunc("GET /api/v1/admin/orders/{id}/history", a.requireAdmin(a.handleOrderHistory))
 

@@ -50,6 +50,7 @@
     settings: null,
     editingProductId: null,
     editingStaffId: null,
+    currentOrder: null,
     editingStaffUsername: "",
     categoryId: null,
     toastTimer: null,
@@ -777,6 +778,7 @@
       body.innerHTML = `<tr><td colspan="7" class="table-empty">Заказов не найдено</td></tr>`;
       return;
     }
+    const canDelete = state.me && state.me.role === "admin";
     body.innerHTML = state.orders.map((order) => `
       <tr data-order="${order.id}">
         <td><span class="cell-title">${escapeHtml(order.public_code)}</span>${sourceBadge(order.source)}</td>
@@ -785,19 +787,43 @@
         <td>${order.fulfillment === "pickup" ? "Самовывоз" : "Доставка"}</td>
         <td class="price-cell">${money(order.total)}</td>
         <td>${statusBadge(order.status)}</td>
-        <td class="cell-actions"><button class="row-btn" type="button" data-order-open="${order.id}">Открыть</button></td>
+        <td class="cell-actions">
+          <button class="row-btn" type="button" data-order-open="${order.id}">Открыть</button>
+          ${canDelete ? `<button class="row-btn danger" type="button" data-order-delete="${order.id}">Удалить</button>` : ""}
+        </td>
       </tr>`).join("");
+  }
+
+  async function deleteOrder(order) {
+    if (!order || !state.me || state.me.role !== "admin") return false;
+    if (!confirm(`Удалить заказ ${order.public_code}? Это действие нельзя отменить.`)) return false;
+    try {
+      await api(`/api/v1/admin/orders/${order.id}`, { method: "DELETE" });
+      if (state.currentOrder && String(state.currentOrder.id) === String(order.id)) {
+        state.currentOrder = null;
+      }
+      toast("Заказ удалён");
+      return true;
+    } catch (error) {
+      toast(error.message);
+      return false;
+    }
   }
 
   async function openOrder(orderId) {
     const detail = $("#orderDetail");
+    const orderDelete = $("#orderDelete");
+    state.currentOrder = null;
+    if (orderDelete) orderDelete.hidden = true;
     detail.innerHTML = `<p class="table-empty">Загрузка…</p>`;
     $("#orderDialogTitle").textContent = "Заказ";
     openDialog("orderDialog");
     try {
       const data = await api(`/api/v1/admin/orders/${orderId}`);
+      state.currentOrder = data.order;
       renderOrderDetail(data.order, data.history || []);
       $("#orderDialogTitle").textContent = "Заказ " + data.order.public_code;
+      if (orderDelete && state.me && state.me.role === "admin") orderDelete.hidden = false;
     } catch (error) {
       detail.innerHTML = `<p class="table-empty">${escapeHtml(error.message)}</p>`;
     }
@@ -1313,7 +1339,18 @@
       const remove = event.target.closest("[data-category-delete]");
       if (remove) deleteCategory(remove.dataset.categoryDelete);
     });
-    $("#ordersTable").addEventListener("click", (event) => {
+    $("#ordersTable").addEventListener("click", async (event) => {
+      const remove = event.target.closest("[data-order-delete]");
+      if (remove) {
+        event.stopPropagation();
+        const order = state.orders.find((o) => String(o.id) === String(remove.dataset.orderDelete));
+        if (!order) return;
+        remove.disabled = true;
+        const deleted = await deleteOrder(order);
+        if (deleted) await Promise.all([loadOrders(), loadDashboard()]);
+        else remove.disabled = false;
+        return;
+      }
       const open = event.target.closest("[data-order-open]");
       if (open) { openOrder(open.dataset.orderOpen); return; }
       const row = event.target.closest("tr[data-order]");
@@ -1323,6 +1360,27 @@
       const row = event.target.closest("[data-order]");
       if (row) openOrder(row.dataset.order);
     });
+    const orderDelete = $("#orderDelete");
+    if (orderDelete) {
+      orderDelete.addEventListener("click", async () => {
+        const order = state.currentOrder;
+        if (!order) return;
+        orderDelete.disabled = true;
+        const original = orderDelete.textContent;
+        orderDelete.textContent = "Удаляем…";
+        const deleted = await deleteOrder(order);
+        if (deleted) {
+          closeDialog($("#orderDialog"));
+          const detail = $("#orderDetail");
+          if (detail) detail.innerHTML = "";
+          orderDelete.hidden = true;
+          if (state.section === "orders") await Promise.all([loadOrders(), loadDashboard()]);
+          else if (state.section === "dashboard") loadDashboard();
+        }
+        orderDelete.disabled = false;
+        orderDelete.textContent = original;
+      });
+    }
     $("#staffTable").addEventListener("click", (event) => {
       const edit = event.target.closest("[data-staff-edit]");
       if (edit) openStaffEditor(edit.dataset.staffEdit);

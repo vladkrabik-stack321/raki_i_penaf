@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"net/http"
@@ -413,6 +414,54 @@ func (a *App) handleUpdateOrderStatus(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]bool{"ok": true})
+}
+
+// handleDeleteOrder permanently removes an order together with its items,
+// status history and payment records. Administrators only.
+func (a *App) handleDeleteOrder(w http.ResponseWriter, r *http.Request) {
+	id, err := parseID(r.PathValue("id"))
+	if err != nil {
+		fail(w, http.StatusBadRequest, "некорректный идентификатор")
+		return
+	}
+	ctx := r.Context()
+	tx, err := a.db.BeginTx(ctx, nil)
+	if err != nil {
+		fail(w, http.StatusInternalServerError, "не удалось начать транзакцию")
+		return
+	}
+	defer tx.Rollback()
+
+	var exists int
+	err = tx.QueryRowContext(ctx, `SELECT 1 FROM orders WHERE id=?`, id).Scan(&exists)
+	if errors.Is(err, sql.ErrNoRows) {
+		fail(w, http.StatusNotFound, "заказ не найден")
+		return
+	}
+	if err != nil {
+		fail(w, http.StatusInternalServerError, "не удалось удалить заказ")
+		return
+	}
+	for _, table := range []string{"payments", "order_status_history", "order_items"} {
+		if _, err = tx.ExecContext(ctx, `DELETE FROM `+table+` WHERE order_id=?`, id); err != nil {
+			fail(w, http.StatusInternalServerError, "не удалось удалить заказ")
+			return
+		}
+	}
+	res, err := tx.ExecContext(ctx, `DELETE FROM orders WHERE id=?`, id)
+	if err != nil {
+		fail(w, http.StatusInternalServerError, "не удалось удалить заказ")
+		return
+	}
+	if n, _ := res.RowsAffected(); n == 0 {
+		fail(w, http.StatusNotFound, "заказ не найден")
+		return
+	}
+	if err = tx.Commit(); err != nil {
+		fail(w, http.StatusInternalServerError, "не удалось удалить заказ")
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "id": id})
 }
 
 func (a *App) handleOrderHistory(w http.ResponseWriter, r *http.Request) {
